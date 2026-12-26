@@ -161,7 +161,7 @@
     nav.top-nav a.nav-hidden { display: none; }
 
     .hero {
-      padding: 4.5rem 0 3.5rem;
+      padding: 4rem 0 3rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -174,7 +174,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--red);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     h1 {
@@ -185,7 +185,7 @@
       letter-spacing: -0.02em;
       color: var(--navy);
       max-width: 17ch;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
 
     .hero-facts {
@@ -251,45 +251,220 @@
     .section-note {
       font-size: 0.85rem;
       color: var(--muted);
-      max-width: 42ch;
+      max-width: 44ch;
     }
 
-    .tips-grid {
+    /* Calendrier associatif */
+    .calendar-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calendar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cal-filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
+      transition: all 0.15s ease;
+    }
+
+    .cal-filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .cal-filter-btn.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: var(--btn-primary-bg);
+    }
+
+    .calendar-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .event-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: 150px 1fr auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.35rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .event-date-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--navy);
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .event-date-box.type-atelier { border-left-color: var(--red); }
+    .event-date-box.type-evenement { border-left-color: var(--yellow); }
+
+    .event-date-main {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+    }
+
+    .event-time {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .event-type-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .event-place {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .event-del-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
+    }
+
+    .event-del-btn:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .add-event-box {
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .add-event-box h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.9rem;
+    }
+
+    .event-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .event-input,
+    .event-select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.5rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      border-radius: var(--btn-radius, 6px);
+    }
+
+    .primary-btn {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid var(--btn-primary-bg);
+      padding: 0.55rem 1.05rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--btn-radius, 6px);
+    }
+
+    /* Équipe de l'association */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       border-top: 1px solid var(--border);
       border-left: 1px solid var(--border);
     }
 
-    .tip-card {
-      padding: 1.75rem;
+    .team-card {
+      padding: 1.65rem;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
       border-radius: var(--dbg-radius, 0px);
     }
 
-    .tip-num {
-      font-size: 0.72rem;
+    .team-role {
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.12em;
-      color: var(--navy);
-      display: inline-block;
-      padding: 0.15rem 0.45rem;
-      background: var(--yellow);
-      margin-bottom: 0.9rem;
-      border-radius: var(--dbg-radius, 0px);
+      text-transform: uppercase;
+      color: var(--red);
+      display: block;
+      margin-bottom: 0.4rem;
     }
 
-    .tip-card h3 {
-      font-size: 1rem;
+    .team-name {
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--navy);
       margin-bottom: 0.5rem;
     }
 
-    .tip-card p { font-size: 0.88rem; color: var(--muted); }
+    .team-bio {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
+    /* Conversations */
     .conv-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -401,6 +576,7 @@
       color: var(--muted);
     }
 
+    /* Lexique & dactylologie */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -535,114 +711,7 @@
       border-left: 3px solid var(--red);
     }
 
-    .elix-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.75rem;
-      border-radius: var(--dbg-radius, 0px);
-    }
-
-    .elix-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-      margin-bottom: 0.85rem;
-    }
-
-    .elix-input {
-      flex: 1 1 220px;
-      max-width: 340px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 0.55rem 0.8rem;
-      font-family: inherit;
-      font-size: 0.9rem;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .elix-submit {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      border: 1px solid var(--btn-primary-bg);
-      padding: 0.55rem 1.05rem;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .elix-error {
-      font-size: 0.82rem;
-      color: var(--red);
-      min-height: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .elix-result {
-      display: none;
-      margin-top: 0.75rem;
-    }
-
-    .elix-result.visible {
-      display: block;
-    }
-
-    .elix-frame-wrap {
-      width: 100%;
-      height: 520px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-alt);
-      overflow: hidden;
-      border-radius: var(--dbg-radius, 0px);
-    }
-
-    .elix-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .elix-credit {
-      margin-top: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--navy);
-    }
-
-    .elix-credit a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      text-decoration: none;
-      padding: 0.25rem;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .elix-credit a:hover {
-      border-color: var(--navy);
-      color: var(--red);
-    }
-
-    .elix-credit svg {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
+    /* Culture sourde & engagement */
     .culture-list { border-top: 1px solid var(--border); }
 
     .culture-row {
@@ -656,6 +725,71 @@
     .culture-term { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
     .culture-def { font-size: 0.9rem; color: var(--muted); }
 
+    .engage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .engage-card {
+      padding: 1.75rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .engage-card h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+    }
+
+    .engage-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Tips LSF */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .tip-card {
+      padding: 1.75rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .tip-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      background: var(--yellow);
+      margin-bottom: 0.9rem;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .tip-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .tip-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Contact */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1206,6 +1340,7 @@
     }
 
     @media (max-width: 680px) {
+      .event-row { grid-template-columns: 1fr; gap: 0.65rem; }
       .culture-row { grid-template-columns: 1fr; gap: 0.4rem; }
       .dialogue-turn { grid-template-columns: 1fr; gap: 0.35rem; }
       .hero { padding: 3rem 0 2.5rem; }
@@ -1239,11 +1374,13 @@
       </div>
       <div class="nav-actions">
         <nav class="top-nav" aria-label="Navigation principale">
-          <a href="#tips" data-nav-cat="tips">Tips LSF</a>
+          <a href="#calendrier" data-nav-cat="calendrier">Calendrier</a>
+          <a href="#equipe" data-nav-cat="equipe">Équipe</a>
           <a href="#conversations" data-nav-cat="conversations">Conversations</a>
           <a href="#lexique" data-nav-cat="lexique">Mini-guide</a>
-          <a href="#elix" data-nav-cat="elix">Dictionnaire Elix</a>
           <a href="#culture" data-nav-cat="culture">Culture Sourde</a>
+          <a href="#participer" data-nav-cat="participer">Participer</a>
+          <a href="#tips" data-nav-cat="tips">Tips LSF</a>
           <a href="#contact" data-nav-cat="contact">Contact</a>
         </nav>
       </div>
@@ -1262,17 +1399,221 @@
           </span>
           <span class="hero-fact-item">
             <span class="pill-yellow" aria-hidden="true"></span>
-            Cafés signes
+            Cafés signes &amp; rencontres LSF
           </span>
         </div>
       </div>
     </section>
 
+    <!-- 01 : Calendrier de l'association -->
+    <section id="calendrier" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 &mdash; Programme &amp; agenda</span>
+            <h2>Calendrier de l'association</h2>
+          </div>
+          <p class="section-note">Retrouvez les prochains Cafés signes, ateliers d'initiation et rendez-vous prévus en Comminges. Vous pouvez aussi ajouter vos dates à venir.</p>
+        </div>
+
+        <div class="calendar-toolbar">
+          <div class="calendar-filters" role="tablist" aria-label="Filtrer les événements">
+            <button type="button" class="cal-filter-btn active" data-cal-filter="all">Tous</button>
+            <button type="button" class="cal-filter-btn" data-cal-filter="cafe">Cafés signes</button>
+            <button type="button" class="cal-filter-btn" data-cal-filter="atelier">Ateliers LSF</button>
+            <button type="button" class="cal-filter-btn" data-cal-filter="evenement">Événements</button>
+          </div>
+        </div>
+
+        <div class="calendar-list" id="calendar-list"></div>
+
+        <div class="add-event-box">
+          <h3>Ajouter un rendez-vous au calendrier</h3>
+          <form id="event-form">
+            <div class="event-form-grid">
+              <input type="date" id="ev-date" class="event-input" required aria-label="Date de l'événement" />
+              <input type="text" id="ev-time" class="event-input" placeholder="Horaire (ex. 14h00 - 16h00)" required aria-label="Horaire" />
+              <select id="ev-type" class="event-select" aria-label="Type d'événement">
+                <option value="cafe">Café signe</option>
+                <option value="atelier">Atelier LSF</option>
+                <option value="evenement">Événement</option>
+              </select>
+              <input type="text" id="ev-place" class="event-input" placeholder="Lieu (ex. Saint-Gaudens)" required aria-label="Lieu" />
+            </div>
+            <div class="event-form-grid">
+              <input type="text" id="ev-title" class="event-input" placeholder="Titre de l'activité" required aria-label="Titre" />
+              <input type="text" id="ev-desc" class="event-input" placeholder="Courte description" required aria-label="Description" />
+            </div>
+            <button type="submit" class="primary-btn">Ajouter au calendrier</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 : L'équipe de l'association -->
+    <section id="equipe" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 &mdash; Organisation</span>
+            <h2>L'équipe de l'association</h2>
+          </div>
+          <p class="section-note">Les bénévoles et membres qui font vivre les rencontres autour de la LSF à Saint-Gaudens et en Comminges.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <span class="team-role">Présidence</span>
+            <h3 class="team-name">[Prénom Nom]</h3>
+            <p class="team-bio">Coordination générale de l'association, représentation locale et lien avec les partenaires du Comminges.</p>
+          </article>
+
+          <article class="team-card">
+            <span class="team-role">Animation &amp; Cafés signes</span>
+            <h3 class="team-name">[Prénom Nom]</h3>
+            <p class="team-bio">Accueil des participants, préparation des thèmes d'échange et animation conviviale des Cafés signes.</p>
+          </article>
+
+          <article class="team-card">
+            <span class="team-role">Sensibilisation &amp; LSF</span>
+            <h3 class="team-name">[Prénom Nom]</h3>
+            <p class="team-bio">Accompagnement des débutants, partage des repères culturels et mise à jour des ressources pédagogiques.</p>
+          </article>
+
+          <article class="team-card">
+            <span class="team-role">Communication &amp; Agenda</span>
+            <h3 class="team-name">[Prénom Nom]</h3>
+            <p class="team-bio">Diffusion des dates d'événements, gestion des publications et suivi des messages reçus.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 : Exemples de conversations -->
+    <section id="conversations" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 &mdash; Mises en situation</span>
+            <h2>Exemples de conversations en LSF</h2>
+          </div>
+          <p class="section-note">Découvrez comment une idée en français s'organise visuellement en LSF (ordre des signes et expressions du visage).</p>
+        </div>
+
+        <div class="conv-tabs" role="tablist">
+          <button type="button" class="conv-tab-btn active" data-conv="accueil">1. Se saluer et se présenter</button>
+          <button type="button" class="conv-tab-btn" data-conv="cafe">2. Commander une boisson</button>
+          <button type="button" class="conv-tab-btn" data-conv="rdv">3. Fixer un rendez-vous</button>
+          <button type="button" class="conv-tab-btn" data-conv="aide">4. Demander de répéter</button>
+        </div>
+
+        <div class="conv-stage" id="conv-stage"></div>
+      </div>
+    </section>
+
+    <!-- 04 : Mini-guide & dactylologie -->
+    <section id="lexique" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 &mdash; Premiers repères</span>
+            <h2>Mini-guide &amp; dactylologie</h2>
+          </div>
+          <p class="section-note">Chaque signe repose sur cinq paramètres : configuration de la main, emplacement, mouvement, orientation et expression faciale.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrer les signes par catégorie">
+          <button class="filter-btn active" data-filter="all">Tous les signes</button>
+          <button class="filter-btn" data-filter="salutations">Salutations</button>
+          <button class="filter-btn" data-filter="quotidien">Quotidien</button>
+          <button class="filter-btn" data-filter="questions">Questions</button>
+        </div>
+
+        <div class="lexicon-grid" id="lexicon-grid"></div>
+
+        <div class="dactylo-box">
+          <div class="dactylo-header">
+            <h3>Alphabet dactylologique LSF (A &ndash; Z)</h3>
+            <div class="spell-input-wrap">
+              <input type="text" id="spell-input" class="spell-input" maxlength="16" placeholder="Épeler un prénom..." aria-label="Saisir un mot à épeler" />
+            </div>
+          </div>
+          <div class="alphabet-strip" id="alphabet-strip"></div>
+          <div class="letter-detail" id="letter-detail">
+            Sélectionnez une lettre ou saisissez un prénom pour afficher la configuration de la main.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 : Culture Sourde & histoire -->
+    <section id="culture" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">05 &mdash; Repères</span>
+            <h2>Culture Sourde &amp; histoire</h2>
+          </div>
+          <p class="section-note">Une langue à part entière, reconnue officiellement en France par la loi du 11 février 2005.</p>
+        </div>
+
+        <div class="culture-list">
+          <div class="culture-row">
+            <div class="culture-term">Une langue, pas un code</div>
+            <div class="culture-def">La LSF n'est pas une traduction gestuelle du français : c'est une langue naturelle dotée de sa propre grammaire spatiale et de son histoire.</div>
+          </div>
+          <div class="culture-row">
+            <div class="culture-term">Le nom-signe</div>
+            <div class="culture-def">Dans la communauté sourde, chaque personne reçoit un signe personnel unique lié à un trait physique, une attitude ou une passion, évitant d'épeler son prénom à chaque fois.</div>
+          </div>
+          <div class="culture-row">
+            <div class="culture-term">Les applaudissements visuels</div>
+            <div class="culture-def">Pour applaudir en LSF, on lève les deux mains en l'air et on les fait pivoter rapidement (mains ouvertes), un geste immédiatement visible par tous.</div>
+          </div>
+          <div class="culture-row">
+            <div class="culture-term">Saint-Gaudens &amp; Comminges</div>
+            <div class="culture-def">L'association Ensemble en Signes Comminges favorise la rencontre et la pratique de la LSF localement à travers ses Cafés signes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 : Participer à l'association -->
+    <section id="participer" class="editorial-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">06 &mdash; Vie associative</span>
+            <h2>Participer &amp; s'impliquer</h2>
+          </div>
+          <p class="section-note">Que vous soyez signeur confirmé, débutant curieux ou partenaire local, plusieurs façons de rejoindre la dynamique.</p>
+        </div>
+
+        <div class="engage-grid">
+          <article class="engage-card">
+            <h3>Venir à un Café signe</h3>
+            <p>Participez à un moment convivial et ouvert à tous pour pratiquer la LSF, échanger et rencontrer d'autres personnes intéressées sur le territoire.</p>
+          </article>
+
+          <article class="engage-card">
+            <h3>Devenir bénévole</h3>
+            <p>Aidez à l'accueil, à l'organisation logistique des rencontres, à la création de supports visuels ou à l'animation des temps d'échange.</p>
+          </article>
+
+          <article class="engage-card">
+            <h3>Proposer un lieu ou un projet</h3>
+            <p>Vous tenez un café, un espace culturel ou une structure à Saint-Gaudens ou en Comminges ? Contactez l'équipe pour imaginer une rencontre.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 : Tips sur la Langue des Signes Française (déplacés vers la fin) -->
     <section id="tips" class="editorial-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">01 &mdash; Bonnes pratiques</span>
+            <span class="section-index">07 &mdash; Bonnes pratiques</span>
             <h2>Tips sur la Langue des Signes Française</h2>
           </div>
           <p class="section-note">Six réflexes essentiels pour établir une communication fluide et respectueuse avec une personne sourde ou malentendante.</p>
@@ -1318,140 +1659,12 @@
       </div>
     </section>
 
-    <section id="conversations" class="editorial-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">02 &mdash; Mises en situation</span>
-            <h2>Exemples de conversations en LSF</h2>
-          </div>
-          <p class="section-note">Découvrez comment une idée en français s'organise visuellement en LSF (ordre des signes et expressions du visage).</p>
-        </div>
-
-        <div class="conv-tabs" role="tablist">
-          <button type="button" class="conv-tab-btn active" data-conv="accueil">1. Se saluer et se présenter</button>
-          <button type="button" class="conv-tab-btn" data-conv="cafe">2. Commander une boisson</button>
-          <button type="button" class="conv-tab-btn" data-conv="rdv">3. Fixer un rendez-vous</button>
-          <button type="button" class="conv-tab-btn" data-conv="aide">4. Demander de répéter</button>
-        </div>
-
-        <div class="conv-stage" id="conv-stage"></div>
-      </div>
-    </section>
-
-    <section id="lexique" class="editorial-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">03 &mdash; Premiers repères</span>
-            <h2>Mini-guide &amp; dactylologie</h2>
-          </div>
-          <p class="section-note">Chaque signe repose sur cinq paramètres : configuration de la main, emplacement, mouvement, orientation et expression faciale.</p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filtrer les signes par catégorie">
-          <button class="filter-btn active" data-filter="all">Tous les signes</button>
-          <button class="filter-btn" data-filter="salutations">Salutations</button>
-          <button class="filter-btn" data-filter="quotidien">Quotidien</button>
-          <button class="filter-btn" data-filter="questions">Questions</button>
-        </div>
-
-        <div class="lexicon-grid" id="lexicon-grid"></div>
-
-        <div class="dactylo-box">
-          <div class="dactylo-header">
-            <h3>Alphabet dactylologique LSF (A &ndash; Z)</h3>
-            <div class="spell-input-wrap">
-              <input type="text" id="spell-input" class="spell-input" maxlength="16" placeholder="Épeler un prénom..." aria-label="Saisir un mot à épeler" />
-            </div>
-          </div>
-          <div class="alphabet-strip" id="alphabet-strip"></div>
-          <div class="letter-detail" id="letter-detail">
-            Sélectionnez une lettre ou saisissez un prénom pour afficher la configuration de la main.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="elix" class="editorial-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">04 &mdash; Recherche externe</span>
-            <h2>Dictionnaire Elix</h2>
-          </div>
-          <p class="section-note">Entrez un seul mot pour charger la page correspondante dans le cadre ci-dessous.</p>
-        </div>
-
-        <div class="elix-box">
-          <form id="elix-form" class="elix-form">
-            <input
-              type="text"
-              id="elix-word-input"
-              class="elix-input"
-              placeholder="Entrez 1 seul mot..."
-              aria-label="Entrez 1 seul mot pour le Dictionnaire Elix"
-              autocomplete="off"
-            />
-            <button type="submit" class="elix-submit">Afficher le mot</button>
-          </form>
-
-          <div id="elix-error" class="elix-error" role="alert"></div>
-
-          <div id="elix-result" class="elix-result">
-            <div class="elix-frame-wrap">
-              <iframe id="elix-iframe" title="Dictionnaire Elix"></iframe>
-            </div>
-            <div class="elix-credit">
-              <span>Merci au Dictionnaire Elix</span>
-              <a href="https://dico.elix-lsf.fr/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le site Dictionnaire Elix">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="culture" class="editorial-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">05 &mdash; Repères</span>
-            <h2>Culture Sourde &amp; histoire</h2>
-          </div>
-          <p class="section-note">Une langue à part entière, reconnue officiellement en France par la loi du 11 février 2005.</p>
-        </div>
-
-        <div class="culture-list">
-          <div class="culture-row">
-            <div class="culture-term">Une langue, pas un code</div>
-            <div class="culture-def">La LSF n'est pas une traduction gestuelle du français : c'est une langue naturelle dotée de sa propre grammaire spatiale et de son histoire.</div>
-          </div>
-          <div class="culture-row">
-            <div class="culture-term">Le nom-signe</div>
-            <div class="culture-def">Dans la communauté sourde, chaque personne reçoit un signe personnel unique lié à un trait physique, une attitude ou une passion, évitant d'épeler son prénom à chaque fois.</div>
-          </div>
-          <div class="culture-row">
-            <div class="culture-term">Les applaudissements visuels</div>
-            <div class="culture-def">Pour applaudir en LSF, on lève les deux mains en l'air et on les fait pivoter rapidement (mains ouvertes), un geste immédiatement visible par tous.</div>
-          </div>
-          <div class="culture-row">
-            <div class="culture-term">Saint-Gaudens &amp; Comminges</div>
-            <div class="culture-def">L'association Ensemble en Signes Comminges favorise la rencontre et la pratique de la LSF localement à travers ses Cafés signes.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- 08 : Contact -->
     <section id="contact" class="editorial-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">06 &mdash; Joindre l'association</span>
+            <span class="section-index">08 &mdash; Joindre l'association</span>
             <h2>Contact</h2>
           </div>
           <p class="section-note">Retrouvez Ensemble en Signes Comminges sur Instagram ou écrivez-nous par courriel.</p>
@@ -1547,11 +1760,13 @@
     <div class="debug-group">
       <span class="debug-label">Masquer catégories</span>
       <div class="cat-checks" id="dbg-cat-checks">
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="tips" /> Masquer Tips LSF</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="calendrier" /> Masquer Calendrier</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="equipe" /> Masquer Équipe</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="conversations" /> Masquer Conversations</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="lexique" /> Masquer Mini-guide</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="elix" /> Masquer Dictionnaire Elix</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="culture" /> Masquer Culture Sourde</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="participer" /> Masquer Participer</label>
+        <label class="cat-check-item"><input type="checkbox" data-hide-cat="tips" /> Masquer Tips LSF</label>
         <label class="cat-check-item"><input type="checkbox" data-hide-cat="contact" /> Masquer Contact</label>
       </div>
     </div>
@@ -1598,11 +1813,13 @@
     <div class="debug-group">
       <span class="debug-label">Navigation rapide</span>
       <div class="debug-row">
-        <a href="#tips" class="debug-btn" style="text-decoration:none;">#tips</a>
+        <a href="#calendrier" class="debug-btn" style="text-decoration:none;">#calendrier</a>
+        <a href="#equipe" class="debug-btn" style="text-decoration:none;">#equipe</a>
         <a href="#conversations" class="debug-btn" style="text-decoration:none;">#conversations</a>
         <a href="#lexique" class="debug-btn" style="text-decoration:none;">#lexique</a>
-        <a href="#elix" class="debug-btn" style="text-decoration:none;">#elix</a>
         <a href="#culture" class="debug-btn" style="text-decoration:none;">#culture</a>
+        <a href="#participer" class="debug-btn" style="text-decoration:none;">#participer</a>
+        <a href="#tips" class="debug-btn" style="text-decoration:none;">#tips</a>
         <a href="#contact" class="debug-btn" style="text-decoration:none;">#contact</a>
       </div>
     </div>
@@ -1879,6 +2096,163 @@
       });
     })();
 
+    (function initAssociationCalendar() {
+      const STORAGE_KEY = 'esc_association_events_v1';
+      const defaultEvents = [
+        {
+          id: 'ev-1',
+          date: '2027-01-18',
+          time: '18h30 - 20h30',
+          type: 'cafe',
+          place: 'Saint-Gaudens',
+          title: 'Café signe de rentrée',
+          desc: 'Rencontre ouverte à tous pour pratiquer la LSF et discuter autour d’un verre.'
+        },
+        {
+          id: 'ev-2',
+          date: '2027-02-06',
+          time: '10h00 - 12h00',
+          type: 'atelier',
+          place: 'Comminges',
+          title: 'Atelier premiers signes & dactylologie',
+          desc: 'Initiation aux salutations, chiffres, épellation et repères visuels essentiels.'
+        },
+        {
+          id: 'ev-3',
+          date: '2027-03-15',
+          time: '14h00 - 17h00',
+          type: 'evenement',
+          place: 'Saint-Gaudens',
+          title: 'Temps d’échange & sensibilisation locale',
+          desc: 'Présentation des actions de l’association et échanges autour de la culture sourde.'
+        }
+      ];
+
+      const typeLabels = {
+        cafe: 'Café signe',
+        atelier: 'Atelier LSF',
+        evenement: 'Événement'
+      };
+
+      let events = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        events = saved ? JSON.parse(saved) : defaultEvents.slice();
+      } catch (err) {
+        events = defaultEvents.slice();
+      }
+
+      let currentFilter = 'all';
+
+      const listEl = document.getElementById('calendar-list');
+      const filterBtns = document.querySelectorAll('[data-cal-filter]');
+      const formEl = document.getElementById('event-form');
+
+      function saveEvents() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function formatFrDate(isoDate) {
+        const parts = isoDate.split('-');
+        if (parts.length !== 3) return isoDate;
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(dt.getTime())) return isoDate;
+        return dt.toLocaleDateString('fr-FR', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      function escapeText(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCalendar() {
+        if (!listEl) return;
+        const sorted = events.slice().sort((a, b) => a.date.localeCompare(b.date));
+        const filtered = currentFilter === 'all'
+          ? sorted
+          : sorted.filter((ev) => ev.type === currentFilter);
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="event-row"><div class="event-desc" style="margin:0;">Aucun rendez-vous dans cette catégorie pour le moment.</div></div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((ev) => `
+          <article class="event-row">
+            <div class="event-date-box type-${escapeText(ev.type)}">
+              <span class="event-date-main">${escapeText(formatFrDate(ev.date))}</span>
+              <span class="event-time">${escapeText(ev.time)}</span>
+            </div>
+            <div>
+              <span class="event-type-tag">${escapeText(typeLabels[ev.type] || 'Activité')}</span>
+              <h3 class="event-title">${escapeText(ev.title)}</h3>
+              <p class="event-desc">${escapeText(ev.desc)}</p>
+              <span class="event-place">Lieu : ${escapeText(ev.place)}</span>
+            </div>
+            <button type="button" class="event-del-btn" data-del-event="${escapeText(ev.id)}" aria-label="Supprimer l'événement">Retirer</button>
+          </article>
+        `).join('');
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.calFilter;
+          renderCalendar();
+        });
+      });
+
+      listEl?.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-del-event]');
+        if (!delBtn) return;
+        const id = delBtn.dataset.delEvent;
+        events = events.filter((ev) => ev.id !== id);
+        saveEvents();
+        renderCalendar();
+      });
+
+      formEl?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dateVal = document.getElementById('ev-date')?.value.trim() || '';
+        const timeVal = document.getElementById('ev-time')?.value.trim() || '';
+        const typeVal = document.getElementById('ev-type')?.value || 'cafe';
+        const placeVal = document.getElementById('ev-place')?.value.trim() || '';
+        const titleVal = document.getElementById('ev-title')?.value.trim() || '';
+        const descVal = document.getElementById('ev-desc')?.value.trim() || '';
+
+        if (!dateVal || !timeVal || !placeVal || !titleVal || !descVal) return;
+
+        events.push({
+          id: 'ev-' + Date.now(),
+          date: dateVal,
+          time: timeVal,
+          type: typeVal,
+          place: placeVal,
+          title: titleVal,
+          desc: descVal
+        });
+
+        saveEvents();
+        renderCalendar();
+        formEl.reset();
+      });
+
+      renderCalendar();
+    })();
+
     const conversationsData = {
       accueil: {
         context: "Rencontre & Présentation",
@@ -2102,41 +2476,6 @@
       const steps = cleaned.split('').map(ch => `<strong>${ch}</strong> (${alphabetDescriptions[ch]})`).join(' &rarr; ');
       letterDetail.innerHTML = `Épellation : ${steps}`;
     });
-
-    (function initElixDictionary() {
-      const form = document.getElementById('elix-form');
-      const input = document.getElementById('elix-word-input');
-      const errorEl = document.getElementById('elix-error');
-      const resultEl = document.getElementById('elix-result');
-      const iframeEl = document.getElementById('elix-iframe');
-      if (!form || !input || !errorEl || !resultEl || !iframeEl) return;
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const raw = input.value.trim();
-        errorEl.textContent = '';
-
-        if (!raw) {
-          resultEl.classList.remove('visible');
-          iframeEl.removeAttribute('src');
-          errorEl.textContent = 'Veuillez entrer un seul mot.';
-          return;
-        }
-
-        if (/\s+/.test(raw)) {
-          resultEl.classList.remove('visible');
-          iframeEl.removeAttribute('src');
-          errorEl.textContent = 'Veuillez entrer un seul mot (sans espace).';
-          return;
-        }
-
-        const encodedWord = encodeURIComponent(raw.toLowerCase());
-        const targetUrl = `[https://dico.elix-lsf.fr/dictionnaire/$](https://dico.elix-lsf.fr/dictionnaire/$){encodedWord}`;
-
-        iframeEl.src = targetUrl;
-        resultEl.classList.add('visible');
-      });
-    })();
 
     (function initDebugMenu() {
       const debugDrawer = document.getElementById('debug-drawer');
