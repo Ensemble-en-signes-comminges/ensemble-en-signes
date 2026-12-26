@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ensemble en Signes Comminges — Site officiel</title>
+  <meta name="description" content="Ensemble en Signes Comminges : association à Saint-Gaudens pour la pratique et la découverte de la Langue des Signes Française (LSF), Cafés signes et rencontres locales." />
+  <meta name="theme-color" content="#0F2342" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,14 +24,10 @@
       --tag-bg: rgba(15, 35, 66, 0.05);
       --btn-primary-bg: #0F2342;
       --btn-primary-fg: #FAF9F6;
-      --dbg-font-scale: 1;
-      --dbg-section-pad: 4rem;
-      --dbg-radius: 0px;
-      --btn-radius: 6px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: calc(16px * var(--dbg-font-scale, 1)); }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -40,7 +38,6 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 4.5rem;
     }
 
     .tricolor-rule {
@@ -52,36 +49,6 @@
     .tricolor-rule span:nth-child(1) { background: var(--navy); }
     .tricolor-rule span:nth-child(2) { background: var(--red); }
     .tricolor-rule span:nth-child(3) { background: var(--yellow); }
-
-    .debug-flag-bar {
-      display: none;
-      width: 100%;
-      padding: 0.3rem 1rem;
-      background: #C81D25;
-      color: #FFFFFF;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-align: center;
-      text-transform: uppercase;
-      z-index: 9995;
-    }
-
-    body.debug-active:not(.debug-flags-hidden) .debug-flag-bar {
-      display: block;
-    }
-
-    body.debug-active:not(.debug-flags-hidden) .debug-flag-bottom {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 3.4rem;
-    }
-
-    body.debug-active:not(.debug-flags-hidden) {
-      padding-bottom: 6.2rem;
-    }
 
     .container {
       width: 100%;
@@ -119,12 +86,8 @@
       height: 28px;
       object-fit: cover;
       border: 1px solid var(--border-strong);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
       display: inline-block;
-    }
-
-    .brand-icon.hidden {
-      display: none;
     }
 
     .dot-accent {
@@ -132,7 +95,7 @@
       height: 7px;
       background-color: var(--red);
       display: inline-block;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .nav-actions {
@@ -158,7 +121,6 @@
     }
 
     nav.top-nav a:hover { color: var(--navy); }
-    nav.top-nav a.nav-hidden { display: none; }
 
     .hero {
       padding: 4rem 0 3rem;
@@ -209,16 +171,12 @@
       height: 8px;
       background: var(--yellow);
       display: inline-block;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     section.editorial-section {
-      padding: var(--dbg-section-pad, 4rem) 0;
+      padding: 4rem 0;
       border-bottom: 1px solid var(--border);
-    }
-
-    section.editorial-section.category-hidden {
-      display: none;
     }
 
     .section-header {
@@ -259,7 +217,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .cal-header {
@@ -294,7 +252,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
       transition: all 0.15s ease;
     }
 
@@ -361,7 +319,7 @@
       color: #081221;
       padding: 0.1rem 0.4rem;
       font-weight: 700;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .cal-day-btn.selected {
@@ -380,7 +338,7 @@
       color: var(--red);
       background: rgba(200, 29, 37, 0.08);
       padding: 0.1rem 0.35rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .cal-day-panel {
@@ -422,7 +380,7 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .team-role {
@@ -464,7 +422,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
       transition: all 0.15s ease;
     }
 
@@ -480,7 +438,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .conv-meta {
@@ -520,7 +478,7 @@
       padding: 1rem 1.15rem;
       background: var(--surface-alt);
       border-left: 3px solid var(--navy);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .dialogue-turn.speaker-b { border-left-color: var(--red); }
@@ -577,7 +535,7 @@
       font-weight: 500;
       letter-spacing: 0.04em;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
       transition: all 0.15s ease;
     }
 
@@ -598,7 +556,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.25rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .sign-card-top {
@@ -633,7 +591,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 1.75rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .dactylo-header {
@@ -657,7 +615,7 @@
       color: var(--ink);
       background: var(--bg);
       width: 190px;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
     }
 
     .alphabet-strip {
@@ -676,7 +634,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
       transition: all 0.12s ease;
     }
 
@@ -720,7 +678,7 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .engage-card h3 {
@@ -748,7 +706,7 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .tip-num {
@@ -760,7 +718,7 @@
       padding: 0.15rem 0.45rem;
       background: var(--yellow);
       margin-bottom: 0.9rem;
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
     }
 
     .tip-card h3 {
@@ -785,7 +743,7 @@
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background: var(--surface);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -841,7 +799,7 @@
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -851,14 +809,10 @@
     }
 
     footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 9990;
+      margin-top: auto;
       background-color: var(--bg);
       border-top: 1px solid var(--border);
-      padding: 0.9rem 0;
+      padding: 1.25rem 0;
       font-size: 0.78rem;
       color: var(--muted);
     }
@@ -889,7 +843,7 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
     }
 
     .footer-legal-btn:hover {
@@ -919,7 +873,7 @@
       background: var(--surface);
       color: var(--ink);
       border: 2px solid var(--border-strong);
-      border-radius: var(--dbg-radius, 0px);
+      border-radius: 0;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
 
@@ -952,7 +906,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      border-radius: 6px;
     }
 
     .legal-modal-close:hover {
@@ -1046,296 +1000,15 @@
       margin: 1.25rem 0;
     }
 
-    .beta-floating {
-      position: fixed;
-      right: 1.5rem;
-      bottom: 4.5rem;
-      z-index: 9999;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #FAF9F6;
-      background-color: #0F2342;
-      border: 1px solid #0F2342;
-      padding: 0.72rem 1.2rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      border-radius: var(--btn-radius, 6px);
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .beta-floating::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background-color: var(--yellow);
-      display: inline-block;
-      border-radius: 50%;
-    }
-
-    .beta-floating:hover {
-      background-color: var(--red);
-      border-color: var(--red);
-      color: #FAF9F6;
-    }
-
-    .beta-floating:hover::before { background-color: #FAF9F6; }
-
-    .beta-hidden { display: none !important; }
-
-    body.debug-outlines * {
-      outline: 1px dashed rgba(200, 29, 37, 0.5);
-    }
-
-    body.debug-grid {
-      background-image:
-        linear-gradient(to right, rgba(15, 35, 66, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 35, 66, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    .debug-drawer,
-    .css-drawer {
-      position: fixed;
-      top: 2.2rem;
-      z-index: 10000;
-      width: min(430px, calc(100vw - 2rem));
-      max-height: calc(100vh - 6.5rem);
-      overflow-y: auto;
-      background: var(--surface);
-      color: var(--ink);
-      border: 2px solid var(--border-strong);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
-      padding: 1rem 1.1rem;
-      font-size: 0.8rem;
-      display: none;
-    }
-
-    .debug-drawer {
-      left: 1rem;
-    }
-
-    .css-drawer {
-      right: 1rem;
-      z-index: 10001;
-    }
-
-    .debug-drawer.open,
-    .css-drawer.open {
-      display: block;
-    }
-
-    .debug-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding-bottom: 0.65rem;
-      margin-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .debug-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--red);
-    }
-
-    .debug-close {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--ink);
-      padding: 0.25rem 0.55rem;
-      font-size: 0.75rem;
-      cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .debug-group {
-      margin-bottom: 0.9rem;
-    }
-
-    .debug-label {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-    }
-
-    .debug-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .debug-btn {
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 0.38rem 0.65rem;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 500;
-      cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .debug-btn:hover,
-    .debug-btn.active {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      border-color: var(--btn-primary-bg);
-    }
-
-    .debug-btn-reset {
-      background: #C81D25;
-      color: #FFFFFF;
-      border-color: #C81D25;
-      font-weight: 600;
-    }
-
-    .debug-tracker-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.65rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      line-height: 1.5;
-    }
-
-    .debug-stats {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.65rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 160px;
-      overflow-y: auto;
-    }
-
-    .css-control-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
-      font-size: 0.74rem;
-    }
-
-    .css-control-row input[type="range"] {
-      width: 145px;
-      cursor: pointer;
-    }
-
-    .css-control-row input[type="color"] {
-      width: 44px;
-      height: 26px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .css-textarea {
-      width: 100%;
-      min-height: 80px;
-      padding: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      resize: vertical;
-      margin-bottom: 0.55rem;
-    }
-
-    .icon-override-row {
-      display: flex;
-      gap: 0.4rem;
-      margin-bottom: 0.45rem;
-      flex-wrap: wrap;
-    }
-
-    .icon-url-input {
-      flex: 1 1 180px;
-      padding: 0.35rem 0.5rem;
-      font-family: inherit;
-      font-size: 0.72rem;
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .cat-checks {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.65rem;
-      font-size: 0.73rem;
-    }
-
-    .cat-check-item {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      cursor: pointer;
-    }
-
-    .key-gate-row {
-      display: flex;
-      gap: 0.4rem;
-      margin-top: 0.45rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .key-gate-input {
-      flex: 1 1 150px;
-      padding: 0.35rem 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      background: var(--surface-alt);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .key-gate-msg {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 0.35rem;
-      min-height: 1rem;
-    }
-
     @media (max-width: 680px) {
       .cal-day-btn { min-height: 54px; padding: 0.35rem; }
       .culture-row { grid-template-columns: 1fr; gap: 0.4rem; }
       .dialogue-turn { grid-template-columns: 1fr; gap: 0.35rem; }
       .hero { padding: 3rem 0 2.5rem; }
-      body { padding-bottom: 6.2rem; }
-      body.debug-active:not(.debug-flags-hidden) .debug-flag-bottom { bottom: 5.1rem; }
-      .beta-floating { bottom: 6rem; }
     }
   </style>
 </head>
 <body>
-
-  <div class="debug-flag-bar debug-flag-top" aria-live="polite">DEBUG:enabled</div>
 
   <div class="tricolor-rule" aria-hidden="true">
     <span></span>
@@ -1349,22 +1022,24 @@
         <img
           id="brand-icon"
           class="brand-icon"
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-SNi0j2Wz7hI4ut2wKMcXyDIo9hB73AhAbIqt7a9Iw&s=10"
-          alt="Icône Ensemble en Signes Comminges"
+          src="images/logo.jpg"
+          width="28"
+          height="28"
+          alt="Logo Ensemble en Signes Comminges"
         />
         <span class="dot-accent" aria-hidden="true"></span>
         <span>Site officiel</span>
       </div>
       <div class="nav-actions">
         <nav class="top-nav" aria-label="Navigation principale">
-          <a href="#calendrier" data-nav-cat="calendrier">Calendrier</a>
-          <a href="#equipe" data-nav-cat="equipe">Équipe</a>
-          <a href="#conversations" data-nav-cat="conversations">Conversations</a>
-          <a href="#lexique" data-nav-cat="lexique">Mini-guide</a>
-          <a href="#culture" data-nav-cat="culture">Culture Sourde</a>
-          <a href="#participer" data-nav-cat="participer">Participer</a>
-          <a href="#tips" data-nav-cat="tips">Tips LSF</a>
-          <a href="#contact" data-nav-cat="contact">Contact</a>
+          <a href="#calendrier">Calendrier</a>
+          <a href="#equipe">Équipe</a>
+          <a href="#conversations">Conversations</a>
+          <a href="#lexique">Mini-guide</a>
+          <a href="#culture">Culture Sourde</a>
+          <a href="#participer">Participer</a>
+          <a href="#tips">Tips LSF</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </div>
@@ -1712,180 +1387,7 @@
     </div>
   </div>
 
-  <div class="debug-flag-bar debug-flag-bottom" aria-live="polite">DEBUG:enabled</div>
-
-  <a href="https://ensemble-en-signes.comminges.workers.dev/beta/" id="beta-btn" class="beta-floating beta-hidden" aria-label="Accéder à la version Open Beta">OPEN BETA</a>
-
-  <aside id="debug-drawer" class="debug-drawer" role="dialog" aria-label="Menu de débogage">
-    <div class="debug-header">
-      <span class="debug-title">Console DEBUG — Ensemble en Signes</span>
-      <button type="button" id="debug-close" class="debug-close">Fermer (Esc)</button>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Override de l'icône</span>
-      <div class="icon-override-row">
-        <input type="text" id="dbg-icon-url" class="icon-url-input" placeholder="URL de l'icône..." />
-        <button type="button" id="dbg-icon-apply-url" class="debug-btn">URL</button>
-      </div>
-      <div class="debug-row">
-        <button type="button" id="dbg-icon-import-btn" class="debug-btn">Importer fichier</button>
-        <button type="button" id="dbg-icon-remove-btn" class="debug-btn">Enlever</button>
-        <button type="button" id="dbg-icon-reset-btn" class="debug-btn">Défaut</button>
-        <input type="file" id="dbg-icon-file" accept="image/*" style="display:none;" />
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Masquer catégories</span>
-      <div class="cat-checks" id="dbg-cat-checks">
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="calendrier" /> Masquer Calendrier</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="equipe" /> Masquer Équipe</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="conversations" /> Masquer Conversations</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="lexique" /> Masquer Mini-guide</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="culture" /> Masquer Culture Sourde</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="participer" /> Masquer Participer</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="tips" /> Masquer Tips LSF</label>
-        <label class="cat-check-item"><input type="checkbox" data-hide-cat="contact" /> Masquer Contact</label>
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Tracker Souris &amp; Clavier</span>
-      <div id="debug-tracker" class="debug-tracker-box">
-        <div>Souris : X=0, Y=0 | Clic : —</div>
-        <div>Clavier : aucune touche</div>
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Éditeur CSS (menu séparé)</span>
-      <div class="debug-row">
-        <button type="button" id="dbg-open-css" class="debug-btn">Ouvrir éditeur CSS</button>
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Masquer bandeaux DEBUG:enabled (clé requise)</span>
-      <div class="key-gate-row">
-        <input type="password" id="dbg-key-input" class="key-gate-input" placeholder="Entrez le code..." autocomplete="off" />
-        <button type="button" id="dbg-hide-flags-btn" class="debug-btn">Masquer bandeaux</button>
-      </div>
-      <div id="dbg-key-msg" class="key-gate-msg"></div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Outils &amp; Actions</span>
-      <div class="debug-row">
-        <button type="button" id="dbg-toggle-beta" class="debug-btn">Toggle OPEN BETA</button>
-        <button type="button" id="dbg-toggle-outlines" class="debug-btn">Contours blocs</button>
-        <button type="button" id="dbg-toggle-grid" class="debug-btn">Grille 24px</button>
-        <button type="button" id="dbg-scroll-top" class="debug-btn">Haut</button>
-        <button type="button" id="dbg-scroll-bottom" class="debug-btn">Bas</button>
-        <button type="button" id="dbg-reload" class="debug-btn">Recharger</button>
-        <button type="button" id="dbg-clear-storage" class="debug-btn">Vider localStorage</button>
-        <button type="button" id="dbg-copy-report" class="debug-btn">Copier JSON</button>
-        <button type="button" id="dbg-disable-all" class="debug-btn debug-btn-reset">Désactiver tout DEBUG</button>
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Navigation rapide</span>
-      <div class="debug-row">
-        <a href="#calendrier" class="debug-btn" style="text-decoration:none;">#calendrier</a>
-        <a href="#equipe" class="debug-btn" style="text-decoration:none;">#equipe</a>
-        <a href="#conversations" class="debug-btn" style="text-decoration:none;">#conversations</a>
-        <a href="#lexique" class="debug-btn" style="text-decoration:none;">#lexique</a>
-        <a href="#culture" class="debug-btn" style="text-decoration:none;">#culture</a>
-        <a href="#participer" class="debug-btn" style="text-decoration:none;">#participer</a>
-        <a href="#tips" class="debug-btn" style="text-decoration:none;">#tips</a>
-        <a href="#contact" class="debug-btn" style="text-decoration:none;">#contact</a>
-      </div>
-    </div>
-
-    <div class="debug-group" style="margin-bottom:0;">
-      <span class="debug-label">État en direct</span>
-      <div id="debug-stats" class="debug-stats"></div>
-    </div>
-  </aside>
-
-  <aside id="css-drawer" class="css-drawer" role="dialog" aria-label="Éditeur CSS simplifié">
-    <div class="debug-header">
-      <span class="debug-title">Menu Éditeur CSS</span>
-      <button type="button" id="css-drawer-close" class="debug-close">Fermer</button>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Couleurs du thème</span>
-      <div class="css-control-row">
-        <span>Fond principal (--bg)</span>
-        <input type="color" id="css-color-bg" value="#faf9f6" />
-      </div>
-      <div class="css-control-row">
-        <span>Cartes / cadres (--surface)</span>
-        <input type="color" id="css-color-surface" value="#ffffff" />
-      </div>
-      <div class="css-control-row">
-        <span>Titres / encre (--navy / --ink)</span>
-        <input type="color" id="css-color-navy" value="#0f2342" />
-      </div>
-      <div class="css-control-row">
-        <span>Accent rouge (--red)</span>
-        <input type="color" id="css-color-red" value="#c81d25" />
-      </div>
-      <div class="css-control-row">
-        <span>Accent jaune (--yellow)</span>
-        <input type="color" id="css-color-yellow" value="#f4b400" />
-      </div>
-    </div>
-
-    <div class="debug-group">
-      <span class="debug-label">Mise en page</span>
-      <div class="css-control-row">
-        <span>Taille texte : <strong id="css-font-val">100%</strong></span>
-        <input type="range" id="css-font-scale" min="85" max="125" value="100" />
-      </div>
-      <div class="css-control-row">
-        <span>Espace sections : <strong id="css-pad-val">4.0rem</strong></span>
-        <input type="range" id="css-section-pad" min="2" max="7" step="0.5" value="4" />
-      </div>
-      <div class="css-control-row">
-        <span>Arrondis : <strong id="css-radius-val">6px</strong></span>
-        <input type="range" id="css-radius" min="0" max="16" step="2" value="6" />
-      </div>
-    </div>
-
-    <div class="debug-group" style="margin-bottom:0;">
-      <span class="debug-label">CSS libre</span>
-      <textarea id="css-custom-textarea" class="css-textarea" placeholder="Ex: h1 { font-style: italic; }"></textarea>
-      <div class="debug-row">
-        <button type="button" id="css-apply-btn" class="debug-btn">Appliquer CSS</button>
-        <button type="button" id="css-reset-btn" class="debug-btn">Réinitialiser CSS</button>
-      </div>
-    </div>
-  </aside>
-
-  <style id="dbg-custom-style"></style>
-
   <script>
-    const DEFAULT_TITLE = 'Ensemble en Signes Comminges — Site officiel';
-    const DEBUG_TITLE = 'DEBUG LSF';
-    const DEBUG_KEY_URL = 'https://ensemble-en-signes.comminges.workers.dev/key-debug-menu.txt';
-    const DEFAULT_ICON_URL = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-SNi0j2Wz7hI4ut2wKMcXyDIo9hB73AhAbIqt7a9Iw&s=10';
-
-    const betaBtn = document.getElementById('beta-btn');
-    const BETA_STORAGE_KEY = 'esc_beta_unlocked';
-
-    betaBtn.classList.add('beta-hidden');
-    localStorage.removeItem(BETA_STORAGE_KEY);
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
-        e.preventDefault();
-        betaBtn.classList.toggle('beta-hidden');
-      }
-    });
-
     const copyMailBtn = document.getElementById('copy-mail-btn');
     copyMailBtn?.addEventListener('click', async () => {
       const mail = 'ensembleensignes.comminges@gmail.com';
@@ -1938,7 +1440,7 @@
         out = out.replace(/__([^_]+)__/g, '<strong>$1</strong>');
         out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
         out = out.replace(/_([^_]+)_/g, '<em>$1</em>');
-        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+\vert{}mailto:[^\s)]+\vert{}\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
         return out;
       }
 
@@ -2442,446 +1944,6 @@
       letterDetail.innerHTML = `Épellation : ${steps}`;
     });
 
-    (function initDebugMenu() {
-      const debugDrawer = document.getElementById('debug-drawer');
-      const debugClose = document.getElementById('debug-close');
-      const debugStats = document.getElementById('debug-stats');
-      const debugTracker = document.getElementById('debug-tracker');
-
-      const brandIcon = document.getElementById('brand-icon');
-      const iconUrlInput = document.getElementById('dbg-icon-url');
-      const iconApplyUrlBtn = document.getElementById('dbg-icon-apply-url');
-      const iconImportBtn = document.getElementById('dbg-icon-import-btn');
-      const iconFileInput = document.getElementById('dbg-icon-file');
-      const iconRemoveBtn = document.getElementById('dbg-icon-remove-btn');
-      const iconResetBtn = document.getElementById('dbg-icon-reset-btn');
-      const catCheckboxes = document.querySelectorAll('[data-hide-cat]');
-
-      const cssDrawer = document.getElementById('css-drawer');
-      const cssDrawerClose = document.getElementById('css-drawer-close');
-      const dbgOpenCss = document.getElementById('dbg-open-css');
-      const cssColorBg = document.getElementById('css-color-bg');
-      const cssColorSurface = document.getElementById('css-color-surface');
-      const cssColorNavy = document.getElementById('css-color-navy');
-      const cssColorRed = document.getElementById('css-color-red');
-      const cssColorYellow = document.getElementById('css-color-yellow');
-      const cssFontScale = document.getElementById('css-font-scale');
-      const cssFontVal = document.getElementById('css-font-val');
-      const cssSectionPad = document.getElementById('css-section-pad');
-      const cssPadVal = document.getElementById('css-pad-val');
-      const cssRadius = document.getElementById('css-radius');
-      const cssRadiusVal = document.getElementById('css-radius-val');
-      const cssCustomTextarea = document.getElementById('css-custom-textarea');
-      const dbgCustomStyle = document.getElementById('dbg-custom-style');
-
-      const keyInput = document.getElementById('dbg-key-input');
-      const hideFlagsBtn = document.getElementById('dbg-hide-flags-btn');
-      const keyMsg = document.getElementById('dbg-key-msg');
-
-      let lastMouse = { x: 0, y: 0, click: '—' };
-      let lastKey = 'aucune touche';
-      let customCssActive = false;
-      let customColors = { bg: '', surface: '', navy: '', red: '', yellow: '' };
-      let iconMode = 'default';
-
-      function getHiddenCategories() {
-        return Array.from(catCheckboxes)
-          .filter((cb) => cb.checked)
-          .map((cb) => cb.dataset.hideCat);
-      }
-
-      function applyHiddenCategories() {
-        const hidden = new Set(getHiddenCategories());
-        document.querySelectorAll('section.editorial-section[id]').forEach((sec) => {
-          sec.classList.toggle('category-hidden', hidden.has(sec.id));
-        });
-        document.querySelectorAll('nav.top-nav a[data-nav-cat]').forEach((link) => {
-          link.classList.toggle('nav-hidden', hidden.has(link.dataset.navCat));
-        });
-        syncDebugStatus();
-      }
-
-      function setIconOverride(mode, src = '') {
-        if (!brandIcon) return;
-        iconMode = mode;
-        if (mode === 'removed') {
-          brandIcon.classList.add('hidden');
-          brandIcon.removeAttribute('src');
-        } else if (mode === 'custom' && src) {
-          brandIcon.classList.remove('hidden');
-          brandIcon.src = src;
-        } else {
-          iconMode = 'default';
-          brandIcon.classList.remove('hidden');
-          brandIcon.src = DEFAULT_ICON_URL;
-        }
-        syncDebugStatus();
-      }
-
-      function isAnyDebugFeatureActive() {
-        const drawerOpen = debugDrawer ? debugDrawer.classList.contains('open') : false;
-        const cssOpen = cssDrawer ? cssDrawer.classList.contains('open') : false;
-        const outlinesOn = document.body.classList.contains('debug-outlines');
-        const gridOn = document.body.classList.contains('debug-grid');
-        const betaVisible = betaBtn ? !betaBtn.classList.contains('beta-hidden') : false;
-        const iconOverridden = iconMode !== 'default';
-        const hasHiddenCats = getHiddenCategories().length > 0;
-        return drawerOpen || cssOpen || outlinesOn || gridOn || betaVisible || customCssActive || iconOverridden || hasHiddenCats;
-      }
-
-      function syncDebugStatus() {
-        const active = isAnyDebugFeatureActive();
-        document.body.classList.toggle('debug-active', active);
-        document.title = active ? DEBUG_TITLE : DEFAULT_TITLE;
-        updateDebugStats();
-      }
-
-      function applySimplifiedCss(trackColors = false) {
-        const scale = cssFontScale ? Number(cssFontScale.value) : 100;
-        const pad = cssSectionPad ? Number(cssSectionPad.value) : 4;
-        const rad = cssRadius ? Number(cssRadius.value) : 6;
-        const extra = cssCustomTextarea ? cssCustomTextarea.value : '';
-
-        if (trackColors) {
-          customColors = {
-            bg: cssColorBg ? cssColorBg.value : '',
-            surface: cssColorSurface ? cssColorSurface.value : '',
-            navy: cssColorNavy ? cssColorNavy.value : '',
-            red: cssColorRed ? cssColorRed.value : '',
-            yellow: cssColorYellow ? cssColorYellow.value : ''
-          };
-        }
-
-        const rootEl = document.documentElement;
-        rootEl.style.setProperty('--dbg-font-scale', String(scale / 100));
-        rootEl.style.setProperty('--dbg-section-pad', pad + 'rem');
-        rootEl.style.setProperty('--btn-radius', rad + 'px');
-
-        if (customColors.bg) rootEl.style.setProperty('--bg', customColors.bg);
-        if (customColors.surface) rootEl.style.setProperty('--surface', customColors.surface);
-        if (customColors.navy) {
-          rootEl.style.setProperty('--navy', customColors.navy);
-          rootEl.style.setProperty('--ink', customColors.navy);
-        }
-        if (customColors.red) rootEl.style.setProperty('--red', customColors.red);
-        if (customColors.yellow) rootEl.style.setProperty('--yellow', customColors.yellow);
-
-        if (dbgCustomStyle) {
-          dbgCustomStyle.textContent = extra;
-        }
-
-        if (cssFontVal) cssFontVal.textContent = scale + '%';
-        if (cssPadVal) cssPadVal.textContent = pad.toFixed(1) + 'rem';
-        if (cssRadiusVal) cssRadiusVal.textContent = rad + 'px';
-
-        const hasColors = Object.values(customColors).some(Boolean);
-        customCssActive = (scale !== 100 || pad !== 4 || rad !== 6 || extra.trim().length > 0 || hasColors);
-        syncDebugStatus();
-      }
-
-      function resetSimplifiedCss() {
-        customColors = { bg: '', surface: '', navy: '', red: '', yellow: '' };
-        const rootEl = document.documentElement;
-        ['--bg', '--surface', '--navy', '--ink', '--red', '--yellow'].forEach((prop) => {
-          rootEl.style.removeProperty(prop);
-        });
-        if (cssFontScale) cssFontScale.value = '100';
-        if (cssSectionPad) cssSectionPad.value = '4';
-        if (cssRadius) cssRadius.value = '6';
-        if (cssCustomTextarea) cssCustomTextarea.value = '';
-        applySimplifiedCss(false);
-      }
-
-      function renderTracker() {
-        if (!debugTracker) return;
-        debugTracker.innerHTML = `
-          <div>Souris : X=${lastMouse.x}, Y=${lastMouse.y} | Clic : ${lastMouse.click}</div>
-          <div>Clavier : ${lastKey}</div>
-        `;
-      }
-
-      function getDiagnosticReport() {
-        const storageDump = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          storageDump[k] = localStorage.getItem(k);
-        }
-        return {
-          timestamp: new Date().toISOString(),
-          url: window.location.href,
-          debugEnabled: isAnyDebugFeatureActive(),
-          flagsHidden: document.body.classList.contains('debug-flags-hidden'),
-          cssMenuOpen: cssDrawer ? cssDrawer.classList.contains('open') : false,
-          iconMode,
-          hiddenCategories: getHiddenCategories(),
-          customCssActive,
-          customColors,
-          betaVisible: betaBtn ? !betaBtn.classList.contains('beta-hidden') : false,
-          outlinesEnabled: document.body.classList.contains('debug-outlines'),
-          gridEnabled: document.body.classList.contains('debug-grid'),
-          lastMouse,
-          lastKey,
-          viewport: { width: window.innerWidth, height: window.innerHeight },
-          localStorage: storageDump
-        };
-      }
-
-      function updateDebugStats() {
-        if (!debugStats) return;
-        debugStats.textContent = JSON.stringify(getDiagnosticReport(), null, 2);
-      }
-
-      function openDebug() {
-        if (!debugDrawer) return;
-        debugDrawer.classList.add('open');
-        syncDebugStatus();
-      }
-
-      function closeDebug() {
-        if (!debugDrawer) return;
-        debugDrawer.classList.remove('open');
-        syncDebugStatus();
-      }
-
-      function openCssDrawer() {
-        if (!cssDrawer) return;
-        cssDrawer.classList.add('open');
-        dbgOpenCss?.classList.add('active');
-        syncDebugStatus();
-      }
-
-      function closeCssDrawer() {
-        if (!cssDrawer) return;
-        cssDrawer.classList.remove('open');
-        dbgOpenCss?.classList.remove('active');
-        syncDebugStatus();
-      }
-
-      function disableAllDebug() {
-        document.body.classList.remove('debug-outlines', 'debug-grid', 'debug-flags-hidden');
-        if (keyInput) keyInput.value = '';
-        if (keyMsg) keyMsg.textContent = '';
-        if (iconUrlInput) iconUrlInput.value = '';
-        if (iconFileInput) iconFileInput.value = '';
-        setIconOverride('default');
-        catCheckboxes.forEach((cb) => { cb.checked = false; });
-        applyHiddenCategories();
-        betaBtn.classList.add('beta-hidden');
-        localStorage.removeItem(BETA_STORAGE_KEY);
-        document.getElementById('dbg-toggle-outlines')?.classList.remove('active');
-        document.getElementById('dbg-toggle-grid')?.classList.remove('active');
-        resetSimplifiedCss();
-        closeCssDrawer();
-        closeDebug();
-      }
-
-      iconApplyUrlBtn?.addEventListener('click', () => {
-        const u = iconUrlInput ? iconUrlInput.value.trim() : '';
-        if (!u) return;
-        setIconOverride('custom', u);
-      });
-
-      iconImportBtn?.addEventListener('click', () => {
-        iconFileInput?.click();
-      });
-
-      iconFileInput?.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === 'string') {
-            setIconOverride('custom', reader.result);
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      iconRemoveBtn?.addEventListener('click', () => {
-        setIconOverride('removed');
-      });
-
-      iconResetBtn?.addEventListener('click', () => {
-        if (iconUrlInput) iconUrlInput.value = '';
-        if (iconFileInput) iconFileInput.value = '';
-        setIconOverride('default');
-      });
-
-      catCheckboxes.forEach((cb) => {
-        cb.addEventListener('change', applyHiddenCategories);
-      });
-
-      dbgOpenCss?.addEventListener('click', () => {
-        if (cssDrawer?.classList.contains('open')) {
-          closeCssDrawer();
-        } else {
-          openCssDrawer();
-        }
-      });
-
-      cssDrawerClose?.addEventListener('click', closeCssDrawer);
-
-      [cssColorBg, cssColorSurface, cssColorNavy, cssColorRed, cssColorYellow].forEach((picker) => {
-        picker?.addEventListener('input', () => applySimplifiedCss(true));
-      });
-
-      cssFontScale?.addEventListener('input', () => applySimplifiedCss(false));
-      cssSectionPad?.addEventListener('input', () => applySimplifiedCss(false));
-      cssRadius?.addEventListener('input', () => applySimplifiedCss(false));
-      document.getElementById('css-apply-btn')?.addEventListener('click', () => applySimplifiedCss(true));
-      document.getElementById('css-reset-btn')?.addEventListener('click', resetSimplifiedCss);
-
-      hideFlagsBtn?.addEventListener('click', async () => {
-        const entered = keyInput ? keyInput.value.trim() : '';
-        if (!entered) {
-          if (keyMsg) keyMsg.textContent = 'Entrez le code requis.';
-          return;
-        }
-        if (keyMsg) keyMsg.textContent = 'Vérification...';
-        try {
-          const res = await fetch(DEBUG_KEY_URL, { cache: 'no-store' });
-          if (!res.ok) {
-            if (keyMsg) keyMsg.textContent = 'Impossible de vérifier le code.';
-            return;
-          }
-          const remoteKey = (await res.text()).trim();
-          if (entered === remoteKey) {
-            document.body.classList.add('debug-flags-hidden');
-            if (keyMsg) keyMsg.textContent = 'Bandeaux DEBUG:enabled masqués.';
-            updateDebugStats();
-          } else {
-            if (keyMsg) keyMsg.textContent = 'Code incorrect.';
-          }
-        } catch (err) {
-          if (keyMsg) keyMsg.textContent = 'Erreur réseau lors de la vérification.';
-        }
-      });
-
-      document.addEventListener('mousemove', (e) => {
-        lastMouse.x = e.clientX;
-        lastMouse.y = e.clientY;
-        if (debugDrawer && debugDrawer.classList.contains('open')) {
-          renderTracker();
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        const targetName = e.target && e.target.tagName
-          ? e.target.tagName.toLowerCase() + (e.target.id ? '#' + e.target.id : '')
-          : 'document';
-        lastMouse.click = `bouton ${e.button} sur ${targetName} (${e.clientX},${e.clientY})`;
-        if (debugDrawer && debugDrawer.classList.contains('open')) {
-          renderTracker();
-          updateDebugStats();
-        }
-      });
-
-      let keyBuffer = '';
-      document.addEventListener('keydown', (e) => {
-        lastKey = `"${e.key}" (code: ${e.code})`;
-        if (debugDrawer && debugDrawer.classList.contains('open')) {
-          renderTracker();
-        }
-
-        if (e.key === 'Escape') {
-          if (document.getElementById('legal-modal-backdrop')?.classList.contains('open')) {
-            return;
-          }
-          if (cssDrawer?.classList.contains('open')) {
-            closeCssDrawer();
-          } else {
-            closeDebug();
-          }
-          return;
-        }
-
-        const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea') return;
-
-        if (e.key.length === 1) {
-          keyBuffer = (keyBuffer + e.key.toUpperCase()).slice(-5);
-          if (keyBuffer === 'DEBUG') {
-            keyBuffer = '';
-            if (debugDrawer && debugDrawer.classList.contains('open')) {
-              closeDebug();
-            } else {
-              openDebug();
-            }
-          }
-        }
-      });
-
-      if (debugClose) {
-        debugClose.addEventListener('click', closeDebug);
-      }
-
-      const dbgToggleBeta = document.getElementById('dbg-toggle-beta');
-      if (dbgToggleBeta && betaBtn) {
-        dbgToggleBeta.addEventListener('click', () => {
-          betaBtn.classList.toggle('beta-hidden');
-          syncDebugStatus();
-        });
-      }
-
-      const dbgToggleOutlines = document.getElementById('dbg-toggle-outlines');
-      if (dbgToggleOutlines) {
-        dbgToggleOutlines.addEventListener('click', () => {
-          const active = document.body.classList.toggle('debug-outlines');
-          dbgToggleOutlines.classList.toggle('active', active);
-          syncDebugStatus();
-        });
-      }
-
-      const dbgToggleGrid = document.getElementById('dbg-toggle-grid');
-      if (dbgToggleGrid) {
-        dbgToggleGrid.addEventListener('click', () => {
-          const active = document.body.classList.toggle('debug-grid');
-          dbgToggleGrid.classList.toggle('active', active);
-          syncDebugStatus();
-        });
-      }
-
-      document.getElementById('dbg-scroll-top')?.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      document.getElementById('dbg-scroll-bottom')?.addEventListener('click', () => {
-        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-      });
-
-      const dbgReload = document.getElementById('dbg-reload');
-      if (dbgReload) {
-        dbgReload.addEventListener('click', () => window.location.reload());
-      }
-
-      const dbgClearStorage = document.getElementById('dbg-clear-storage');
-      if (dbgClearStorage) {
-        dbgClearStorage.addEventListener('click', () => {
-          localStorage.clear();
-          updateDebugStats();
-        });
-      }
-
-      const dbgCopyReport = document.getElementById('dbg-copy-report');
-      if (dbgCopyReport) {
-        dbgCopyReport.addEventListener('click', async () => {
-          const txt = JSON.stringify(getDiagnosticReport(), null, 2);
-          try {
-            await navigator.clipboard.writeText(txt);
-            dbgCopyReport.textContent = 'Copié !';
-            setTimeout(() => { dbgCopyReport.textContent = 'Copier JSON'; }, 1200);
-          } catch (err) {
-            updateDebugStats();
-          }
-        });
-      }
-
-      document.getElementById('dbg-disable-all')?.addEventListener('click', disableAllDebug);
-
-      window.addEventListener('resize', updateDebugStats);
-      renderTracker();
-      syncDebugStatus();
-    })();
   </script>
 </body>
 </html>

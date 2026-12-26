@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-En vigueur au 18/12/2026
+En vigueur au 26/12/2026
 
 ## Responsable du traitement
 La présente politique de confidentialité s'applique au site de l'association **Ensemble en Signes Comminges** (Saint-Gaudens, France).
@@ -13,10 +13,10 @@ Le site a une vocation d'information et d'initiation à la Langue des Signes Fra
 
 - **Consultation du site :** l'association ne met pas en place de suivi publicitaire nominatif via le site. Toutefois, l'hébergeur **Cloudflare** peut traiter des données techniques de connexion (telles que l'adresse IP, l'horodatage, l'agent utilisateur ou les journaux de sécurité/performance) nécessaires à l'acheminement, à la sécurité et au bon fonctionnement du service.
 - **Prise de contact :** si vous écrivez à `ensembleensignes.comminges@gmail.com` ou interagissez via Instagram, les informations transmises servent uniquement à répondre à votre demande ou à organiser les activités de l'association.
-- **Stockage local dans le navigateur (`localStorage` / mémoire locale) :** certaines fonctions techniques ou de diagnostic/prévisualisation peuvent utiliser le stockage local du navigateur pour fonctionner pendant votre session ou ajuster l'affichage.
+- **Stockage local dans le navigateur :** le site n'utilise pas le stockage local (`localStorage`) ni de traceur publicitaire pour suivre votre navigation.
 
 ## Services tiers et liens externes
-- **Dictionnaire Elix :** lorsque vous recherchez un mot, le navigateur charge une page externe issue de `https://dico.elix-lsf.fr/`. Ce chargement établit une connexion directe avec ce service tiers, soumis à ses propres règles et conditions.
+- **Polices et ressources affichées :** le site charge les polices `Google Fonts` (`fonts.googleapis.com` / `fonts.gstatic.com`) pour son affichage. Ces requêtes peuvent transmettre des données techniques à Google, soumises à sa propre politique de confidentialité.
 - **Liens externes (Instagram, messagerie, etc.) :** cliquer sur un lien externe vous dirige vers un service tiers indépendant du site.
 
 ## Durée de conservation
