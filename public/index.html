@@ -2105,10 +2105,11 @@
         `).join('');
       }
 
-      function applyBanner(announcement, poll) {
+      function applyBanner(announcement, poll, version) {
         if (!bannerEl) return;
         const ann = announcement && typeof announcement === 'object' ? announcement : {};
-        if (!ann.active || !ann.id || sessionGet('esc_dismissed_banner') === ann.id) {
+        const bannerKey = `${ann.id || ''}:${version || 0}`;
+        if (!ann.active || !ann.id || sessionGet('esc_dismissed_banner') === bannerKey) {
           bannerEl.hidden = true;
           bannerEl.innerHTML = '';
           return;
@@ -2127,7 +2128,7 @@
         if (ann.link) {
           actions += `<a class="live-banner-btn" href="${escapeHtml(ann.link)}" target="_blank" rel="noopener noreferrer">En savoir plus</a>`;
         }
-        actions += `<button type="button" class="live-banner-close" data-dismiss-banner="${escapeHtml(ann.id)}" aria-label="Masquer le bandeau">&times;</button>`;
+        actions += `<button type="button" class="live-banner-close" data-dismiss-banner="${escapeHtml(bannerKey)}" aria-label="Masquer le bandeau">&times;</button>`;
 
         bannerEl.innerHTML = `
           <div class="container live-banner-inner">
@@ -2141,8 +2142,8 @@
         `;
         bannerEl.hidden = false;
 
-        if (ann.reload && sessionGet('esc_last_reload_banner') !== ann.id) {
-          sessionSet('esc_last_reload_banner', ann.id);
+        if (ann.reload && sessionGet('esc_last_reload_banner') !== bannerKey) {
+          sessionSet('esc_last_reload_banner', bannerKey);
           window.location.reload();
         }
       }
@@ -2167,7 +2168,7 @@
           if (res.ok) {
             const data = await res.json();
             sessionSet(`esc_voted_${bannerId}`, voteBtn.dataset.vote);
-            applyBanner(lastAnnouncement, data.poll);
+            applyBanner(lastAnnouncement, data.poll, lastVersion);
           } else {
             voteBtn.disabled = false;
           }
@@ -2192,7 +2193,7 @@
           applyTeam(data.team);
           window.ESC_UPDATE_EVENTS?.(data.events);
           window.ESC_SET_DOC_OVERRIDES?.(data.docs);
-          applyBanner(data.announcement, data.poll);
+          applyBanner(data.announcement, data.poll, data.version);
         } catch {
           // Le site conserve le dernier état connu si l'API est momentanément indisponible.
         } finally {

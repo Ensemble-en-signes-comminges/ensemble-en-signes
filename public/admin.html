@@ -890,6 +890,9 @@
     $('#ann-publish-btn').addEventListener('click', async () => {
       const current = state.announcement || {};
       const next = readAnnouncementForm();
+      // « Publier » active toujours le bandeau, même si la case n'a pas été cochée.
+      next.active = true;
+      $('#ann-active').checked = true;
       // Un bandeau déjà actif garde son identifiant (et ses votes) lors des modifications.
       next.id = current.active && current.id
         ? current.id
@@ -899,7 +902,7 @@
     });
 
     $('#ann-hide-btn').addEventListener('click', async () => {
-      state.announcement = { ...readAnnouncementForm(), active: false };
+      state.announcement = { ...readAnnouncementForm(), active: false, reload: false };
       await save();
     });
 
