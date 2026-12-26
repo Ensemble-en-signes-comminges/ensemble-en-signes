@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administration — Ensemble en Signes Comminges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F1EC;
+      --navy: #0F2342;
+      --red: #C81D25;
+      --yellow: #F4B400;
+      --ink: #0F2342;
+      --muted: #526075;
+      --border: rgba(15, 35, 66, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .accent-rule { display: grid; grid-template-columns: 72% 18% 10%; height: 4px; }
+    .accent-rule span:nth-child(1) { background: var(--navy); }
+    .accent-rule span:nth-child(2) { background: var(--red); }
+    .accent-rule span:nth-child(3) { background: var(--yellow); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Connexion */
+    .login-screen { min-height: calc(100vh - 4px); display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .login-card {
+      width: min(420px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      padding: 2.25rem;
+      box-shadow: 0 16px 40px rgba(15, 35, 66, 0.08);
+    }
+    .login-card h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: 2.1rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .login-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; }
+
+    /* En-tête */
+    .admin-header { background: var(--navy); color: #FAF9F6; padding: 1.5rem 0; }
+    .admin-header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .admin-header h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; }
+    .admin-header .sub { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.3rem; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--navy);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--navy); color: var(--bg); }
+    .btn-primary { background: var(--navy); color: var(--bg); }
+    .btn-primary:hover { background: var(--red); border-color: var(--red); }
+    .btn-danger { border-color: var(--red); color: var(--red); }
+    .btn-danger:hover { background: var(--red); color: #FFFFFF; }
+    .btn-light { border-color: rgba(250, 249, 246, 0.5); color: #FAF9F6; }
+    .btn-light:hover { background: #FAF9F6; color: var(--navy); border-color: #FAF9F6; }
+    .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.72rem; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Onglets */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+    .tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      border-radius: 6px 6px 0 0;
+    }
+    .tab:hover { color: var(--navy); }
+    .tab.active { background: var(--surface); color: var(--navy); border-color: var(--border); margin-bottom: -1px; }
+
+    /* Contenu */
+    main { padding: 1.75rem 0 3rem; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .panel-head h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 1.9rem; color: var(--navy); }
+    .panel-head p { font-size: 0.85rem; color: var(--muted); }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1.25rem; }
+    .card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 0.9rem; }
+    .field { flex: 1 1 200px; display: flex; flex-direction: column; gap: 0.3rem; }
+    .field.full { flex-basis: 100%; }
+    label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="url"], input[type="date"], input[type="time"], input[type="password"], textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    input:focus, textarea:focus { outline: 2px solid rgba(15, 35, 66, 0.25); border-color: var(--navy); }
+    textarea { min-height: 85px; resize: vertical; }
+    textarea.doc-editor { min-height: 260px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.55; }
+    .check-row { display: flex; align-items: center; gap: 0.55rem; font-size: 0.86rem; color: var(--ink); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 500; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--red); }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+
+    .item-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      padding: 0.9rem 1.1rem;
+    }
+    .item-main { flex: 1 1 320px; }
+    .item-title { font-weight: 700; font-size: 0.95rem; color: var(--navy); }
+    .item-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .item-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.35rem; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .empty { font-size: 0.88rem; color: var(--muted); padding: 1.25rem; background: var(--surface-alt); border: 1px dashed var(--border); }
+
+    .editor-box { border: 2px solid var(--navy); background: var(--surface); padding: 1.25rem; margin-bottom: 1.25rem; }
+    .editor-box h3 { margin-bottom: 0.9rem; }
+
+    /* Aperçu bandeau */
+    .preview-banner { background: var(--navy); color: #FAF9F6; border-bottom: 3px solid var(--yellow); padding: 0.9rem 1.1rem; }
+    .preview-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+    .preview-badge { background: var(--red); color: #FFF; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.6rem; }
+    .preview-text { flex: 1 1 260px; }
+    .preview-title { font-weight: 700; font-size: 0.95rem; }
+    .preview-msg { font-size: 0.84rem; color: rgba(250, 249, 246, 0.82); }
+    .preview-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .preview-chip { border: 1px solid rgba(250, 249, 246, 0.5); padding: 0.35rem 0.7rem; font-size: 0.74rem; font-weight: 600; border-radius: 6px; }
+
+    .poll-box { background: var(--surface-alt); border: 1px solid var(--border); padding: 1.1rem; margin-top: 1rem; }
+    .poll-row { display: grid; grid-template-columns: 70px 1fr 60px; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; font-size: 0.84rem; font-weight: 600; }
+    .poll-bar { height: 10px; background: rgba(15, 35, 66, 0.1); border-radius: 6px; overflow: hidden; }
+    .poll-bar span { display: block; height: 100%; background: var(--navy); transition: width 0.25s ease; }
+    .poll-row.no .poll-bar span { background: var(--red); }
+
+    .status-line { font-size: 0.78rem; color: var(--muted); }
+    .status-line strong { color: var(--navy); }
+    .unsaved { color: var(--red); font-weight: 600; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.6rem; }
+    .error { color: var(--red); font-size: 0.84rem; margin-top: 0.6rem; }
+    .toast {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 100;
+      background: var(--navy);
+      color: #FAF9F6;
+      border-left: 4px solid var(--yellow);
+      padding: 0.85rem 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: var(--red); }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 680px) {
+      .admin-header h1 { font-size: 1.6rem; }
+      .tab { padding: 0.6rem 0.7rem; font-size: 0.76rem; }
+      .panel-head h2 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- Écran de connexion -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>Administration</h1>
+      <p>Ensemble en Signes Comminges &mdash; gestion du site en direct</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-password">Mot de passe administrateur</label>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="login-submit">Se connecter</button>
+        </div>
+        <div id="login-error" class="error" role="alert"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Interface connectée -->
+  <div id="app" hidden>
+    <header class="admin-header">
+      <div class="wrap admin-header-inner">
+        <div>
+          <div class="sub">Panneau de gestion en direct</div>
+          <h1>Ensemble en Signes Comminges</h1>
+        </div>
+        <div class="header-actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-light">Voir le site &nearr;</a>
+          <button type="button" id="logout-btn" class="btn btn-light">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <nav class="tabs" role="tablist" aria-label="Sections d'administration">
+        <button type="button" class="tab active" data-tab="agenda" role="tab">Agenda</button>
+        <button type="button" class="tab" data-tab="equipe" role="tab">Équipe</button>
+        <button type="button" class="tab" data-tab="annonce" role="tab">Annonce en direct</button>
+        <button type="button" class="tab" data-tab="parametres" role="tab">Paramètres</button>
+        <button type="button" class="tab" data-tab="documents" role="tab">Documents légaux</button>
+        <button type="button" class="tab" data-tab="sauvegarde" role="tab">Sauvegarde</button>
+      </nav>
+
+      <main>
+        <div class="panel-head" style="margin-top: 1.25rem;">
+          <div>
+            <h2 id="panel-title">Agenda</h2>
+            <p id="panel-subtitle">Gérez les dates Affichées sur le calendrier du site public.</p>
+          </div>
+          <div class="status-line" id="status-line"></div>
+        </div>
+
+        <!-- AGENDA -->
+        <section class="panel active" id="panel-agenda">
+          <div id="event-editor" class="editor-box" hidden>
+            <h3 id="event-editor-title">Ajouter un événement</h3>
+            <form id="event-form">
+              <div class="row">
+                <div class="field"><label for="ev-date">Date *</label><input type="date" id="ev-date" required /></div>
+                <div class="field"><label for="ev-time">Horaire</label><input type="text" id="ev-time" placeholder="14h00" /></div>
+                <div class="field"><label for="ev-place">Lieu</label><input type="text" id="ev-place" placeholder="Saint-Gaudens, salle..." /></div>
+              </div>
+              <div class="row">
+                <div class="field full"><label for="ev-title">Titre *</label><input type="text" id="ev-title" placeholder="Café signe" required /></div>
+                <div class="field full"><label for="ev-desc">Description / précisions</label><textarea id="ev-desc" placeholder="Thème, accès, public..."></textarea></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Ajouter à la liste</button>
+                <button type="button" class="btn" id="event-cancel">Annuler</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="panel-head" style="margin-bottom: 1rem;">
+              <h3 style="margin: 0;">Événements prévus</h3>
+              <button type="button" class="btn btn-primary" id="event-add-btn">+ Ajouter un événement</button>
+            </div>
+            <div id="event-list" class="item-list"></div>
+          </div>
+          <button type="button" class="btn btn-primary" data-save>Enregistrer et publier</button>
+        </section>
+
+        <!-- ÉQUIPE -->
+        <section class="panel" id="panel-equipe">
+          <div id="team-editor" class="editor-box" hidden>
+            <h3 id="team-editor-title">Ajouter un membre</h3>
+            <form id="team-form">
+              <div class="row">
+                <div class="field"><label for="tm-role">Rôle *</label><input type="text" id="tm-role" placeholder="Présidence" required /></div>
+                <div class="field"><label for="tm-name">Prénom et nom *</label><input type="text" id="tm-name" placeholder="Camille Dupont" required /></div>
+              </div>
+              <div class="row">
+                <div class="field full"><label for="tm-bio">Description</label><textarea id="tm-bio" placeholder="Ce que la personne apporte à l'association..."></textarea></div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Ajouter à la liste</button>
+                <button type="button" class="btn" id="team-cancel">Annuler</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="panel-head" style="margin-bottom: 1rem;">
+              <h3 style="margin: 0;">Membres de l'équipe</h3>
+              <button type="button" class="btn btn-primary" id="team-add-btn">+ Ajouter un membre</button>
+            </div>
+            <div id="team-list" class="item-list"></div>
+          </div>
+          <button type="button" class="btn btn-primary" data-save>Enregistrer et publier</button>
+        </section>
+
+        <!-- ANNONCE EN DIRECT -->
+        <section class="panel" id="panel-annonce">
+          <div class="card">
+            <h3>Contenu du bandeau</h3>
+            <div class="row">
+              <div class="field full">
+                <label class="check-row"><input type="checkbox" id="ann-active" /> Afficher le bandeau sur le site public</label>
+              </div>
+              <div class="field"><label for="ann-badge">Étiquette</label><input type="text" id="ann-badge" placeholder="Info, En direct, Café signes..." /></div>
+              <div class="field"><label for="ann-title">Titre</label><input type="text" id="ann-title" placeholder="Café signes samedi à 14h" /></div>
+              <div class="field full"><label for="ann-message">Message complémentaire</label><textarea id="ann-message" placeholder="Précisions, lieu, lien..."></textarea></div>
+              <div class="field full"><label for="ann-link">Lien optionnel (https://...)</label><input type="url" id="ann-link" placeholder="https://www.instagram.com/ensembleensignes" /></div>
+              <div class="field full">
+                <label class="check-row"><input type="checkbox" id="ann-question" /> Transformer en question interactive (boutons Oui / Non)</label>
+              </div>
+              <div class="field full">
+                <label class="check-row"><input type="checkbox" id="ann-reload" /> Forcer le rechargement de la page chez les visiteurs déjà connectés</label>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="ann-publish-btn">Publier le bandeau</button>
+              <button type="button" class="btn btn-danger" id="ann-hide-btn">Masquer le bandeau</button>
+            </div>
+            <p class="hint">Les modifications sont visibles en direct (actualisation automatique toutes les 15 secondes, ou immédiate si « Forcer le rechargement » est coché).</p>
+          </div>
+
+          <div class="card">
+            <h3>Aperçu</h3>
+            <div id="ann-preview"></div>
+          </div>
+
+          <div class="poll-box" id="poll-box" hidden>
+            <div class="panel-head" style="margin-bottom: 0.8rem;">
+              <h3 style="margin: 0;">Retours des visiteurs en direct</h3>
+              <button type="button" class="btn btn-danger btn-sm" id="poll-reset-btn">Réinitialiser les votes</button>
+            </div>
+            <div class="poll-row oui">
+              <span>Oui</span>
+              <div class="poll-bar"><span id="poll-oui-bar" style="width:0%"></span></div>
+              <span id="poll-oui-count">0</span>
+            </div>
+            <div class="poll-row no">
+              <span>Non</span>
+              <div class="poll-bar"><span id="poll-non-bar" style="width:0%"></span></div>
+              <span id="poll-non-count">0</span>
+            </div>
+            <p class="hint" id="poll-total"></p>
+          </div>
+        </section>
+
+        <!-- PARAMÈTRES -->
+        <section class="panel" id="panel-parametres">
+          <div class="card">
+            <h3>Informations de l'association</h3>
+            <div class="row">
+              <div class="field"><label for="set-location">Localité</label><input type="text" id="set-location" /></div>
+              <div class="field"><label for="set-tagline">Accroche</label><input type="text" id="set-tagline" /></div>
+              <div class="field"><label for="set-email">Adresse mail de contact</label><input type="email" id="set-email" /></div>
+              <div class="field full"><label for="set-instagram">Lien Instagram</label><input type="url" id="set-instagram" /></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" data-save>Enregistrer et publier</button>
+        </section>
+
+        <!-- DOCUMENTS LÉGAUX -->
+        <section class="panel" id="panel-documents">
+          <div class="card">
+            <h3>Documents affichés dans la modale légale</h3>
+            <p class="hint" style="margin-top:0;margin-bottom:1rem;">Par défaut, le site affiche les fichiers <code>.md</code> du dépôt. Toute modification ci-dessous enregistre une version personnalisée dans le panneau (le fichier du dépôt reste intact).</p>
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="doc-legalmention">Mentions légales (Markdown)</label>
+              <textarea id="doc-legalmention" class="doc-editor"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="doc-polconf">Politique de confidentialité (Markdown)</label>
+              <textarea id="doc-polconf" class="doc-editor"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:1rem;">
+              <label for="doc-usecondition">Conditions d'utilisation (Markdown)</label>
+              <textarea id="doc-usecondition" class="doc-editor"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" data-save>Enregistrer et publier</button>
+              <button type="button" class="btn" id="docs-restore-btn">Revenir aux fichiers .md du site</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAUVEGARDE -->
+        <section class="panel" id="panel-sauvegarde">
+          <div class="card">
+            <h3>Sauvegarde et restauration</h3>
+            <p class="hint" style="margin-top:0;margin-bottom:1rem;">Conservez une copie JSON du contenu géré depuis ce panneau (agenda, équipe, annonce, paramètres, documents). Le site public et les fichiers <code>.md</code> ne sont pas inclus dans cette sauvegarde.</p>
+            <div class="form-actions">
+              <a href="/api/admin/export" class="btn btn-primary" download>Télécharger une sauvegarde (.json)</a>
+              <label class="btn" for="import-file" style="cursor:pointer;">Importer une sauvegarde</label>
+              <input type="file" id="import-file" accept=".json,application/json" hidden />
+            </div>
+            <p class="hint">Import : le contenu importé remplace l'actuel et est publié immédiatement.</p>
+          </div>
+          <div class="card">
+            <h3>Réinitialisation</h3>
+            <p class="hint" style="margin-top:0;">Revenir au contenu initial (.agenda vide, équipe à renseigner, bandeau masqué, documents .md d'origine).</p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-danger" id="reset-btn">Réinitialiser tout le contenu</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const PANEL_TEXT = {
+      agenda: ['Agenda', 'Les dates ajoutées apparaissent immédiatement sur le calendrier du site public.'],
+      equipe: ['Équipe', 'Renseignez les rôles et les noms des membres de l\'association.'],
+      annonce: ['Annonce en direct', 'Diffusez un message ou une question à tous les visiteurs, sans redéployer le site.'],
+      parametres: ['Paramètres', 'Informations générales affichées dans l\'en-tête, le pied de page et le contact.'],
+      documents: ['Documents légaux', 'Modifiez les textes légaux affichés dans la modale du site.'],
+      sauvegarde: ['Sauvegarde', 'Exportez ou restaurez le contenu du panneau.']
+    };
+
+    let state = null;
+    let useCustomDocs = false;
+    let editingEvents = null;
+    let editingTeam = null;
+    let activeTab = 'agenda';
+    let dirty = false;
+
+    function esc(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toast(message, isError = false) {
+      const el = $('#toast');
+      el.textContent = message;
+      el.classList.toggle('error', isError);
+      el.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function markDirty() {
+      dirty = true;
+      renderStatus();
+    }
+
+    function renderStatus() {
+      const el = $('#status-line');
+      if (!state) return;
+      const when = state.updatedAt ? new Date(state.updatedAt).toLocaleString('fr-FR') : '—';
+      el.innerHTML = `Version <strong>${esc(state.version || 1)}</strong> &middot; ${esc(when)}${dirty ? ' &middot; <span class="unsaved">Modifications non enregistrées</span>' : ''}`;
+    }
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, { credentials: 'same-origin', ...options });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Erreur HTTP ${res.status}`);
+      return data;
+    }
+
+    async function init() {
+      try {
+        const session = await api('/api/session');
+        if (session.authenticated) {
+          await load();
+          showApp();
+        } else {
+          showLogin();
+        }
+      } catch (err) {
+        showLogin();
+        $('#login-error').textContent = err.message;
+      }
+    }
+
+    function showLogin() {
+      $('#login-screen').hidden = false;
+      $('#app').hidden = true;
+      $('#login-password').focus();
+    }
+
+    function showApp() {
+      $('#login-screen').hidden = true;
+      $('#app').hidden = false;
+    }
+
+    async function load() {
+      state = await api('/api/admin/content');
+      useCustomDocs = !!state.docsOverridden;
+      dirty = false;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderStatus();
+      renderEvents();
+      renderTeam();
+      fillAnnouncementForm();
+      fillSettingsForm();
+      fillDocumentsForm();
+      renderPreview();
+      renderPoll();
+    }
+
+    /* ---------- Agenda ---------- */
+    function openEventEditor(ev = null) {
+      editingEvents = ev ? { ...ev } : null;
+      $('#event-editor-title').textContent = ev ? 'Modifier l\'événement' : 'Ajouter un événement';
+      $('#ev-date').value = ev?.date || '';
+      $('#ev-time').value = ev?.time || '';
+      $('#ev-place').value = ev?.place || '';
+      $('#ev-title').value = ev?.title || '';
+      $('#ev-desc').value = ev?.description || '';
+      $('#event-editor').hidden = false;
+      $('#event-form button[type="submit"]').textContent = ev ? 'Enregistrer la modification' : 'Ajouter à la liste';
+      $('#ev-title').focus();
+    }
+
+    function closeEventEditor() {
+      editingEvents = null;
+      $('#event-editor').hidden = true;
+      $('#event-form').reset();
+    }
+
+    function renderEvents() {
+      const list = $('#event-list');
+      const sorted = [...(state.events || [])].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+      if (!sorted.length) {
+        list.innerHTML = '<div class="empty">Aucun événement prévu. Ajoutez une date pour l\'afficher sur le calendrier.</div>';
+        return;
+      }
+      list.innerHTML = sorted.map((ev) => `
+        <div class="item">
+          <div class="item-main">
+            <div class="item-title">${esc(ev.title)}</div>
+            <div class="item-meta">${esc(ev.date)}${ev.time ? ' &middot; ' + esc(ev.time) : ''}${ev.place ? ' &middot; ' + esc(ev.place) : ''}</div>
+            ${ev.description ? `<div class="item-desc">${esc(ev.description)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn btn-sm" data-edit-event="${esc(ev.id)}">Modifier</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-event="${esc(ev.id)}">Supprimer</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------- Équipe ---------- */
+    function openTeamEditor(member = null) {
+      editingTeam = member ? { ...member } : null;
+      $('#team-editor-title').textContent = member ? 'Modifier le membre' : 'Ajouter un membre';
+      $('#tm-role').value = member?.role || '';
+      $('#tm-name').value = member?.name || '';
+      $('#tm-bio').value = member?.bio || '';
+      $('#team-editor').hidden = false;
+      $('#team-form button[type="submit"]').textContent = member ? 'Enregistrer la modification' : 'Ajouter à la liste';
+      $('#tm-role').focus();
+    }
+
+    function closeTeamEditor() {
+      editingTeam = null;
+      $('#team-editor').hidden = true;
+      $('#team-form').reset();
+    }
+
+    function renderTeam() {
+      const list = $('#team-list');
+      const team = state.team || [];
+      if (!team.length) {
+        list.innerHTML = '<div class="empty">Aucun membre renseigné.</div>';
+        return;
+      }
+      list.innerHTML = team.map((m, i) => `
+        <div class="item">
+          <div class="item-main">
+            <div class="item-title">${esc(m.name)}</div>
+            <div class="item-meta">${esc(m.role)}</div>
+            ${m.bio ? `<div class="item-desc">${esc(m.bio)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn btn-sm" data-up-team="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter">&uarr;</button>
+            <button type="button" class="btn btn-sm" data-down-team="${i}" ${i === team.length - 1 ? 'disabled' : ''} aria-label="Descendre">&darr;</button>
+            <button type="button" class="btn btn-sm" data-edit-team="${esc(m.id)}">Modifier</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del-team="${esc(m.id)}">Supprimer</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ---------- Annonce ---------- */
+    function fillAnnouncementForm() {
+      const a = state.announcement || {};
+      $('#ann-active').checked = !!a.active;
+      $('#ann-badge').value = a.badge || 'Info';
+      $('#ann-title').value = a.title || '';
+      $('#ann-message').value = a.message || '';
+      $('#ann-link').value = a.link || '';
+      $('#ann-question').checked = !!a.isQuestion;
+      $('#ann-reload').checked = !!a.reload;
+    }
+
+    function readAnnouncementForm() {
+      return {
+        ...(state.announcement || {}),
+        active: $('#ann-active').checked,
+        badge: $('#ann-badge').value.trim() || 'Info',
+        title: $('#ann-title').value.trim(),
+        message: $('#ann-message').value.trim(),
+        link: $('#ann-link').value.trim(),
+        isQuestion: $('#ann-question').checked,
+        reload: $('#ann-reload').checked
+      };
+    }
+
+    function renderPreview() {
+      const a = readAnnouncementForm();
+      const preview = $('#ann-preview');
+      if (!$('#ann-active').checked) {
+        preview.innerHTML = '<div class="empty">Le bandeau est masqué sur le site public.</div>';
+        return;
+      }
+      const actions = [];
+      if (a.isQuestion) actions.push('<span class="preview-chip">Oui</span>', '<span class="preview-chip">Non</span>');
+      if (a.link) actions.push('<span class="preview-chip">En savoir plus</span>');
+      actions.push('<span class="preview-chip">&times;</span>');
+      preview.innerHTML = `
+        <div class="preview-banner">
+          <div class="preview-inner">
+            <span class="preview-badge">${esc(a.badge)}</span>
+            <div class="preview-text">
+              <div class="preview-title">${esc(a.title || '(titre vide)')}</div>
+              ${a.message ? `<div class="preview-msg">${esc(a.message)}</div>` : ''}
+            </div>
+            <div class="preview-actions">${actions.join('')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPoll() {
+      const a = state.announcement || {};
+      const box = $('#poll-box');
+      const show = !!(a.active && a.isQuestion && a.id);
+      box.hidden = !show;
+      if (!show) return;
+      const poll = state.poll || { oui: 0, non: 0 };
+      const total = (Number(poll.oui) || 0) + (Number(poll.non) || 0);
+      const pctOui = total ? Math.round((poll.oui / total) * 100) : 0;
+      const pctNon = total ? Math.round((poll.non / total) * 100) : 0;
+      $('#poll-oui-count').textContent = `${poll.oui} (${pctOui}%)`;
+      $('#poll-non-count').textContent = `${poll.non} (${pctNon}%)`;
+      $('#poll-oui-bar').style.width = `${pctOui}%`;
+      $('#poll-non-bar').style.width = `${pctNon}%`;
+      $('#poll-total').textContent = `${total} vote${total > 1 ? 's' : ''} au total`;
+    }
+
+    /* ---------- Paramètres & documents ---------- */
+    function fillSettingsForm() {
+      const s = state.settings || {};
+      $('#set-location').value = s.location || '';
+      $('#set-tagline').value = s.tagline || '';
+      $('#set-email').value = s.email || '';
+      $('#set-instagram').value = s.instagram || '';
+    }
+
+    function readSettingsForm() {
+      return {
+        location: $('#set-location').value.trim(),
+        tagline: $('#set-tagline').value.trim(),
+        email: $('#set-email').value.trim(),
+        instagram: $('#set-instagram').value.trim()
+      };
+    }
+
+    function fillDocumentsForm() {
+      const docs = state.docs || {};
+      $('#doc-legalmention').value = docs.legalmention || '';
+      $('#doc-polconf').value = docs.polconf || '';
+      $('#doc-usecondition').value = docs.usecondition || '';
+    }
+
+    function readDocumentsForm() {
+      if (!useCustomDocs) return null;
+      return {
+        legalmention: $('#doc-legalmention').value,
+        polconf: $('#doc-polconf').value,
+        usecondition: $('#doc-usecondition').value
+      };
+    }
+
+    /* ---------- Enregistrement ---------- */
+    async function save() {
+      const payload = {
+        settings: readSettingsForm(),
+        events: state.events || [],
+        team: state.team || [],
+        announcement: readAnnouncementForm(),
+        docs: readDocumentsForm()
+      };
+      try {
+        setSaving(true);
+        const data = await api('/api/admin/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        state = { ...state, ...data.content, poll: data.poll };
+        useCustomDocs = !!state.docs;
+        dirty = false;
+        renderAll();
+        toast('Enregistré — visible en direct sur le site');
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        setSaving(false);
+      }
+    }
+
+    function setSaving(isSaving) {
+      $$('[data-save], #ann-publish-btn').forEach((btn) => { btn.disabled = isSaving; });
+    }
+
+    /* ---------- Événements ---------- */
+    $('#login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = $('#login-password').value;
+      $('#login-error').textContent = '';
+      $('#login-submit').disabled = true;
+      try {
+        await api('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        $('#login-password').value = '';
+        await load();
+        showApp();
+        toast('Connexion réussie');
+      } catch (err) {
+        $('#login-error').textContent = err.message;
+      } finally {
+        $('#login-submit').disabled = false;
+      }
+    });
+
+    $('#logout-btn').addEventListener('click', async () => {
+      await api('/api/logout', { method: 'POST' }).catch(() => {});
+      state = null;
+      showLogin();
+    });
+
+    $$('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tab;
+        $$('.tab').forEach((t) => t.classList.toggle('active', t === tab));
+        $$('.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${activeTab}`));
+        $('#panel-title').textContent = PANEL_TEXT[activeTab][0];
+        $('#panel-subtitle').textContent = PANEL_TEXT[activeTab][1];
+        if (activeTab === 'annonce') refreshPoll();
+      });
+    });
+
+    $$('[data-save]').forEach((btn) => btn.addEventListener('click', save));
+
+    /* Agenda : formulaire et liste */
+    $('#event-add-btn').addEventListener('click', () => openEventEditor());
+    $('#event-cancel').addEventListener('click', closeEventEditor);
+    $('#event-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        id: editingEvents?.id || `ev-${Date.now().toString(36)}`,
+        date: $('#ev-date').value,
+        time: $('#ev-time').value.trim(),
+        place: $('#ev-place').value.trim(),
+        title: $('#ev-title').value.trim(),
+        description: $('#ev-desc').value.trim()
+      };
+      if (editingEvents) {
+        state.events = state.events.map((ev) => ev.id === item.id ? item : ev);
+      } else {
+        state.events.push(item);
+      }
+      closeEventEditor();
+      renderEvents();
+      markDirty();
+      toast('Événement ajouté à la liste — n\'oubliez pas d\'enregistrer');
+    });
+
+    $('#event-list').addEventListener('click', (e) => {
+      const edit = e.target.closest('[data-edit-event]');
+      const del = e.target.closest('[data-del-event]');
+      if (edit) {
+        const ev = state.events.find((x) => x.id === edit.dataset.editEvent);
+        if (ev) openEventEditor(ev);
+      } else if (del) {
+        state.events = state.events.filter((x) => x.id !== del.dataset.delEvent);
+        renderEvents();
+        markDirty();
+      }
+    });
+
+    /* Équipe : formulaire et liste */
+    $('#team-add-btn').addEventListener('click', () => openTeamEditor());
+    $('#team-cancel').addEventListener('click', closeTeamEditor);
+    $('#team-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = {
+        id: editingTeam?.id || `team-${Date.now().toString(36)}`,
+        role: $('#tm-role').value.trim(),
+        name: $('#tm-name').value.trim(),
+        bio: $('#tm-bio').value.trim()
+      };
+      if (editingTeam) {
+        state.team = state.team.map((m) => m.id === item.id ? item : m);
+      } else {
+        state.team.push(item);
+      }
+      closeTeamEditor();
+      renderTeam();
+      markDirty();
+      toast('Membre ajouté à la liste — n\'oubliez pas d\'enregistrer');
+    });
+
+    $('#team-list').addEventListener('click', (e) => {
+      const edit = e.target.closest('[data-edit-team]');
+      const del = e.target.closest('[data-del-team]');
+      const up = e.target.closest('[data-up-team]');
+      const down = e.target.closest('[data-down-team]');
+      if (edit) {
+        const m = state.team.find((x) => x.id === edit.dataset.editTeam);
+        if (m) openTeamEditor(m);
+      } else if (del) {
+        state.team = state.team.filter((x) => x.id !== del.dataset.delTeam);
+        renderTeam();
+        markDirty();
+      } else if (up || down) {
+        const i = Number(up ? up.dataset.upTeam : down.dataset.downTeam);
+        const j = up ? i - 1 : i + 1;
+        if (j >= 0 && j < state.team.length) {
+          [state.team[i], state.team[j]] = [state.team[j], state.team[i]];
+          renderTeam();
+          markDirty();
+        }
+      }
+    });
+
+    /* Annonce */
+    ['#ann-active', '#ann-badge', '#ann-title', '#ann-message', '#ann-link', '#ann-question', '#ann-reload'].forEach((sel) => {
+      $(sel).addEventListener('input', () => { renderPreview(); markDirty(); });
+    });
+
+    $('#ann-publish-btn').addEventListener('click', async () => {
+      const current = state.announcement || {};
+      const next = readAnnouncementForm();
+      // Un bandeau déjà actif garde son identifiant (et ses votes) lors des modifications.
+      next.id = current.active && current.id
+        ? current.id
+        : `banner-${Date.now().toString(36)}`;
+      state.announcement = next;
+      await save();
+    });
+
+    $('#ann-hide-btn').addEventListener('click', async () => {
+      state.announcement = { ...readAnnouncementForm(), active: false };
+      await save();
+    });
+
+    async function refreshPoll() {
+      if (!state || activeTab !== 'annonce') return;
+      try {
+        const data = await api('/api/admin/content');
+        state.poll = data.poll || { oui: 0, non: 0 };
+        renderPoll();
+      } catch { /* silencieux */ }
+    }
+    setInterval(refreshPoll, 8000);
+
+    $('#poll-reset-btn').addEventListener('click', async () => {
+      if (!confirm('Réinitialiser les votes de ce bandeau ?')) return;
+      try {
+        const data = await api('/api/admin/reset-poll', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bannerId: state.announcement?.id })
+        });
+        state.poll = data.poll;
+        renderPoll();
+        toast('Votes réinitialisés');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    /* Paramètres */
+    ['#set-location', '#set-tagline', '#set-email', '#set-instagram'].forEach((sel) => {
+      $(sel).addEventListener('input', markDirty);
+    });
+
+    /* Documents */
+    ['#doc-legalmention', '#doc-polconf', '#doc-usecondition'].forEach((sel) => {
+      $(sel).addEventListener('input', () => { useCustomDocs = true; markDirty(); });
+    });
+    $('#docs-restore-btn').addEventListener('click', async () => {
+      if (!confirm('Revenir aux fichiers .md d\'origine du site ? Les textes modifiés ici seront remplacés.')) return;
+      useCustomDocs = false;
+      await save();
+    });
+
+    /* Sauvegarde */
+    $('#import-file').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!confirm('Importer cette sauvegarde ? Le contenu actuel sera remplacé.')) {
+        e.target.value = '';
+        return;
+      }
+      try {
+        const content = JSON.parse(await file.text());
+        const data = await api('/api/admin/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(content)
+        });
+        state = { ...state, ...data.content };
+        useCustomDocs = !!state.docs;
+        dirty = false;
+        renderAll();
+        toast('Sauvegarde importée et publiée');
+      } catch (err) {
+        toast(`Import impossible : ${err.message}`, true);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    $('#reset-btn').addEventListener('click', async () => {
+      if (!confirm('Réinitialiser tout le contenu du panneau ? Cette action est irréversible.')) return;
+      try {
+        const data = await api('/api/admin/reset', { method: 'POST' });
+        state = { ...state, ...data.content };
+        useCustomDocs = false;
+        dirty = false;
+        renderAll();
+        toast('Contenu réinitialisé');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

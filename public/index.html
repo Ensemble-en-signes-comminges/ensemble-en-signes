@@ -50,6 +50,84 @@
     .tricolor-rule span:nth-child(2) { background: var(--red); }
     .tricolor-rule span:nth-child(3) { background: var(--yellow); }
 
+    /* Bandeau en direct */
+    .live-banner {
+      background: var(--navy);
+      color: #FAF9F6;
+      border-bottom: 3px solid var(--yellow);
+    }
+
+    .live-banner[hidden] { display: none; }
+
+    .live-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: 0.9rem 0;
+    }
+
+    .live-banner-badge {
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      flex: 0 0 auto;
+    }
+
+    .live-banner-text { flex: 1 1 320px; }
+    .live-banner-title { font-size: 0.95rem; font-weight: 600; }
+    .live-banner-msg { font-size: 0.84rem; color: rgba(250, 249, 246, 0.82); }
+
+    .live-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .live-banner-btn {
+      background: transparent;
+      border: 1px solid rgba(250, 249, 246, 0.55);
+      color: #FAF9F6;
+      padding: 0.4rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .live-banner-btn:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #081221;
+    }
+
+    .live-banner-btn.voted {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #081221;
+      cursor: default;
+    }
+
+    .live-banner-close {
+      background: none;
+      border: none;
+      color: rgba(250, 249, 246, 0.75);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      line-height: 1;
+    }
+
+    .live-banner-close:hover { color: #FFFFFF; }
+
     .container {
       width: 100%;
       max-width: 960px;
@@ -1016,6 +1094,8 @@
     <span></span>
   </div>
 
+  <div id="live-banner" class="live-banner" hidden aria-live="polite"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-meta">
@@ -1053,11 +1133,11 @@
         <div class="hero-facts">
           <span class="hero-fact-item">
             <span class="pill-yellow" aria-hidden="true"></span>
-            Saint-Gaudens
+            <span id="hero-location">Saint-Gaudens</span>
           </span>
           <span class="hero-fact-item">
             <span class="pill-yellow" aria-hidden="true"></span>
-            Cafés signes &amp; rencontres LSF
+            <span id="hero-tagline">Cafés signes &amp; rencontres LSF</span>
           </span>
         </div>
       </div>
@@ -1115,7 +1195,7 @@
           <p class="section-note">Les bénévoles et membres qui font vivre les rencontres autour de la LSF à Saint-Gaudens et en Comminges.</p>
         </div>
 
-        <div class="team-grid">
+        <div class="team-grid" id="team-grid">
           <article class="team-card">
             <span class="team-role">Présidence</span>
             <h3 class="team-name">[Prénom Nom]</h3>
@@ -1329,13 +1409,13 @@
             <div>
               <div class="contact-label">Instagram</div>
               <div class="contact-value">
-                <a href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer">
+                <a id="contact-instagram-link" href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer">
                   https://www.instagram.com/ensembleensignes
                 </a>
               </div>
             </div>
             <div class="contact-actions">
-              <a href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer" class="contact-btn">
+              <a id="contact-instagram-btn" href="https://www.instagram.com/ensembleensignes" target="_blank" rel="noopener noreferrer" class="contact-btn">
                 Ouvrir Instagram
               </a>
             </div>
@@ -1345,13 +1425,13 @@
             <div>
               <div class="contact-label">Adresse mail</div>
               <div class="contact-value">
-                <a href="mailto:ensembleensignes.comminges@gmail.com">
+                <a id="contact-mail-link" href="mailto:ensembleensignes.comminges@gmail.com">
                   ensembleensignes.comminges@gmail.com
                 </a>
               </div>
             </div>
             <div class="contact-actions">
-              <a href="mailto:ensembleensignes.comminges@gmail.com" class="contact-btn">
+              <a id="contact-mail-btn" href="mailto:ensembleensignes.comminges@gmail.com" class="contact-btn">
                 Envoyer un mail
               </a>
               <button type="button" id="copy-mail-btn" class="contact-btn">
@@ -1366,7 +1446,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>Ensemble en Signes Comminges &mdash; Saint-Gaudens &mdash; Site officiel</span>
+      <span>Ensemble en Signes Comminges &mdash; <span id="footer-location">Saint-Gaudens</span> &mdash; Site officiel</span>
       <div class="footer-legal-links">
         <button type="button" class="footer-legal-btn" data-legal-doc="legalmention">Mentions légales</button>
         <button type="button" class="footer-legal-btn" data-legal-doc="polconf">Politique de confidentialité</button>
@@ -1390,7 +1470,7 @@
   <script>
     const copyMailBtn = document.getElementById('copy-mail-btn');
     copyMailBtn?.addEventListener('click', async () => {
-      const mail = 'ensembleensignes.comminges@gmail.com';
+      const mail = document.getElementById('contact-mail-link')?.textContent.trim() || 'ensembleensignes.comminges@gmail.com';
       try {
         await navigator.clipboard.writeText(mail);
         copyMailBtn.textContent = 'Copié !';
@@ -1575,12 +1655,25 @@
           closeLegalModal();
         }
       });
+
+      window.ESC_SET_DOC_OVERRIDES = (docs) => {
+        Object.keys(mdCache).forEach((key) => delete mdCache[key]);
+        if (docs && typeof docs === 'object') Object.assign(mdCache, docs);
+      };
     })();
 
     (function initMonthlyCalendar() {
-      // Liste vide par défaut : ajoutez ici vos futurs événements si besoin, au format :
-      // { date: 'YYYY-MM-DD', title: '...', time: '...', place: '...' }
-      const associationEvents = [];
+      // Les événements sont fournis en direct par le panneau d'administration (/api/content).
+      let associationEvents = [];
+
+      function escapeCalendarHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       const monthLabelEl = document.getElementById('cal-month-label');
       const gridEl = document.getElementById('cal-grid');
@@ -1622,9 +1715,10 @@
         }
         panelEventsEl.innerHTML = dayEvents.map((ev) => `
           <div class="cal-event-item">
-            <strong>${ev.title || ''}</strong>
-            ${ev.time ? `<div>Horaire : ${ev.time}</div>` : ''}
-            ${ev.place ? `<div>Lieu : ${ev.place}</div>` : ''}
+            <strong>${escapeCalendarHtml(ev.title)}</strong>
+            ${ev.time ? `<div>Horaire : ${escapeCalendarHtml(ev.time)}</div>` : ''}
+            ${ev.place ? `<div>Lieu : ${escapeCalendarHtml(ev.place)}</div>` : ''}
+            ${ev.description ? `<div>${escapeCalendarHtml(ev.description)}</div>` : ''}
           </div>
         `).join('');
       }
@@ -1716,6 +1810,11 @@
         selectedIso = todayIso;
         renderMonth();
       });
+
+      window.ESC_UPDATE_EVENTS = (events) => {
+        associationEvents = Array.isArray(events) ? events : [];
+        renderMonth();
+      };
 
       renderMonth();
     })();
@@ -1943,6 +2042,169 @@
       const steps = cleaned.split('').map(ch => `<strong>${ch}</strong> (${alphabetDescriptions[ch]})`).join(' &rarr; ');
       letterDetail.innerHTML = `Épellation : ${steps}`;
     });
+
+    (function initLiveContent() {
+      const bannerEl = document.getElementById('live-banner');
+      const teamGrid = document.getElementById('team-grid');
+      let lastAnnouncement = null;
+      let lastVersion = null;
+      let fetching = false;
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sessionGet(key) {
+        try { return sessionStorage.getItem(key); } catch { return null; }
+      }
+
+      function sessionSet(key, value) {
+        try { sessionStorage.setItem(key, value); } catch { /* stockage indisponible */ }
+      }
+
+      function applySettings(settings) {
+        if (!settings || typeof settings !== 'object') return;
+        const setText = (id, text) => {
+          const el = document.getElementById(id);
+          if (el && text) el.textContent = text;
+        };
+        setText('hero-location', settings.location);
+        setText('hero-tagline', settings.tagline);
+        setText('footer-location', settings.location);
+
+        const mailLink = document.getElementById('contact-mail-link');
+        const mailBtn = document.getElementById('contact-mail-btn');
+        if (mailLink && settings.email) {
+          mailLink.textContent = settings.email;
+          mailLink.href = `mailto:${settings.email}`;
+          if (mailBtn) mailBtn.href = `mailto:${settings.email}`;
+        }
+
+        const igLink = document.getElementById('contact-instagram-link');
+        const igBtn = document.getElementById('contact-instagram-btn');
+        if (igLink && settings.instagram) {
+          igLink.textContent = settings.instagram;
+          igLink.href = settings.instagram;
+          if (igBtn) igBtn.href = settings.instagram;
+        }
+      }
+
+      function applyTeam(team) {
+        if (!teamGrid || !Array.isArray(team)) return;
+        teamGrid.innerHTML = team.map((member) => `
+          <article class="team-card">
+            <span class="team-role">${escapeHtml(member.role)}</span>
+            <h3 class="team-name">${escapeHtml(member.name)}</h3>
+            <p class="team-bio">${escapeHtml(member.bio)}</p>
+          </article>
+        `).join('');
+      }
+
+      function applyBanner(announcement, poll) {
+        if (!bannerEl) return;
+        const ann = announcement && typeof announcement === 'object' ? announcement : {};
+        if (!ann.active || !ann.id || sessionGet('esc_dismissed_banner') === ann.id) {
+          bannerEl.hidden = true;
+          bannerEl.innerHTML = '';
+          return;
+        }
+
+        const total = poll ? (Number(poll.oui) || 0) + (Number(poll.non) || 0) : 0;
+        const voted = sessionGet(`esc_voted_${ann.id}`);
+        let actions = '';
+
+        if (ann.isQuestion) {
+          actions = voted
+            ? `<span class="live-banner-btn voted">Merci !${total ? ` (${total} vote${total > 1 ? 's' : ''})` : ''}</span>`
+            : `<button type="button" class="live-banner-btn" data-vote="oui" data-banner="${escapeHtml(ann.id)}">Oui</button>
+               <button type="button" class="live-banner-btn" data-vote="non" data-banner="${escapeHtml(ann.id)}">Non</button>`;
+        }
+        if (ann.link) {
+          actions += `<a class="live-banner-btn" href="${escapeHtml(ann.link)}" target="_blank" rel="noopener noreferrer">En savoir plus</a>`;
+        }
+        actions += `<button type="button" class="live-banner-close" data-dismiss-banner="${escapeHtml(ann.id)}" aria-label="Masquer le bandeau">&times;</button>`;
+
+        bannerEl.innerHTML = `
+          <div class="container live-banner-inner">
+            <span class="live-banner-badge">${escapeHtml(ann.badge || 'Info')}</span>
+            <div class="live-banner-text">
+              <div class="live-banner-title">${escapeHtml(ann.title)}</div>
+              ${ann.message ? `<div class="live-banner-msg">${escapeHtml(ann.message)}</div>` : ''}
+            </div>
+            <div class="live-banner-actions">${actions}</div>
+          </div>
+        `;
+        bannerEl.hidden = false;
+
+        if (ann.reload && sessionGet('esc_last_reload_banner') !== ann.id) {
+          sessionSet('esc_last_reload_banner', ann.id);
+          window.location.reload();
+        }
+      }
+
+      bannerEl?.addEventListener('click', async (e) => {
+        const dismiss = e.target.closest('[data-dismiss-banner]');
+        if (dismiss) {
+          sessionSet('esc_dismissed_banner', dismiss.dataset.dismissBanner);
+          bannerEl.hidden = true;
+          return;
+        }
+        const voteBtn = e.target.closest('[data-vote]');
+        if (!voteBtn) return;
+        const bannerId = voteBtn.dataset.banner;
+        voteBtn.disabled = true;
+        try {
+          const res = await fetch('/api/vote', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bannerId, vote: voteBtn.dataset.vote })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            sessionSet(`esc_voted_${bannerId}`, voteBtn.dataset.vote);
+            applyBanner(lastAnnouncement, data.poll);
+          } else {
+            voteBtn.disabled = false;
+          }
+        } catch {
+          voteBtn.disabled = false;
+        }
+      });
+
+      async function refresh() {
+        if (fetching) return;
+        fetching = true;
+        try {
+          const res = await fetch('/api/content', { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          const unchangedAnn = lastAnnouncement?.id === data.announcement?.id
+            && lastAnnouncement?.active === data.announcement?.active;
+          if (lastVersion === data.version && unchangedAnn) return;
+          lastVersion = data.version;
+          lastAnnouncement = data.announcement || null;
+          applySettings(data.settings);
+          applyTeam(data.team);
+          window.ESC_UPDATE_EVENTS?.(data.events);
+          window.ESC_SET_DOC_OVERRIDES?.(data.docs);
+          applyBanner(data.announcement, data.poll);
+        } catch {
+          // Le site conserve le dernier état connu si l'API est momentanément indisponible.
+        } finally {
+          fetching = false;
+        }
+      }
+
+      refresh();
+      setInterval(refresh, 15000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+      window.addEventListener('focus', refresh);
+    })();
 
   </script>
 </body>

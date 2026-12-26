@@ -1,7 +1,0 @@
-name = "ensemble-en-signes"
-main = "worker.js"
-compatibility_date = "2026-01-01"
-
-[[kv_namespaces]]
-binding = "POPUP_KV"
-preview_id = "POPUP_STORE"
