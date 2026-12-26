@@ -1,4 +1,5 @@
 name = "ensemble-en-signes"
+account_id = "6abf6e6d360b56b740755c328b46ae01"
 main = "worker.js"
 compatibility_date = "2026-12-26"
 
@@ -9,4 +10,4 @@ run_worker_first = ["/api/*", "/admin", "/admin/"]
 
 [[kv_namespaces]]
 binding = "SITE_KV"
-id = "REMPLACER_PAR_L_ID_DE_VOTRE_NAMESPACE_KV"
+id = "bead2d678bc14b9f88a39e6ec6524916"
