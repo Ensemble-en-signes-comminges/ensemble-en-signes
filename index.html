@@ -254,176 +254,159 @@
       max-width: 44ch;
     }
 
-    /* Calendrier associatif */
-    .calendar-toolbar {
+    /* Calendrier mensuel */
+    .cal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .cal-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
     }
 
-    .calendar-filters {
+    .cal-month-label {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: var(--navy);
+      text-transform: capitalize;
+    }
+
+    .cal-nav-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .cal-filter-btn {
+    .cal-btn {
       background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+      padding: 0.45rem 0.85rem;
       font-family: inherit;
       font-size: 0.76rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       border-radius: var(--btn-radius, 6px);
       transition: all 0.15s ease;
     }
 
-    .cal-filter-btn:hover { border-color: var(--navy); color: var(--navy); }
-    .cal-filter-btn.active {
+    .cal-btn:hover {
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
-      border-color: var(--btn-primary-bg);
     }
 
-    .calendar-list {
-      display: flex;
-      flex-direction: column;
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
       border-top: 1px solid var(--border);
-    }
-
-    .event-row {
-      display: grid;
-      grid-template-columns: 150px 1fr auto;
-      gap: 1.25rem;
-      align-items: start;
-      padding: 1.35rem 1.25rem;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
       border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-radius: var(--dbg-radius, 0px);
-    }
-
-    .event-date-box {
       background: var(--surface-alt);
-      border-left: 3px solid var(--navy);
-      padding: 0.6rem 0.75rem;
-      border-radius: var(--dbg-radius, 0px);
     }
 
-    .event-date-box.type-atelier { border-left-color: var(--red); }
-    .event-date-box.type-evenement { border-left-color: var(--yellow); }
-
-    .event-date-main {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--navy);
-      display: block;
-    }
-
-    .event-time {
-      font-size: 0.76rem;
-      color: var(--muted);
-      display: block;
-      margin-top: 0.15rem;
-    }
-
-    .event-type-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 0.25rem;
-    }
-
-    .event-title {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 0.25rem;
-    }
-
-    .event-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .event-place {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--navy);
-    }
-
-    .event-del-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 0.35rem 0.65rem;
-      font-family: inherit;
+    .cal-weekday {
+      padding: 0.55rem 0.4rem;
+      text-align: center;
       font-size: 0.72rem;
-      cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .event-del-btn:hover {
-      border-color: var(--red);
-      color: var(--red);
-    }
-
-    .add-event-box {
-      margin-top: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      border-radius: var(--dbg-radius, 0px);
-    }
-
-    .add-event-box h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 0.9rem;
-    }
-
-    .event-form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.65rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .event-input,
-    .event-select {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      padding: 0.5rem 0.7rem;
-      font-family: inherit;
-      font-size: 0.84rem;
-      border-radius: var(--btn-radius, 6px);
-    }
-
-    .primary-btn {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      border: 1px solid var(--btn-primary-bg);
-      padding: 0.55rem 1.05rem;
-      font-family: inherit;
-      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-left: 1px solid var(--border);
+    }
+
+    .cal-day-btn {
+      min-height: 76px;
+      padding: 0.5rem;
+      background: var(--surface);
+      border: 0;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
       cursor: pointer;
-      border-radius: var(--btn-radius, 6px);
+      font-family: inherit;
+      color: var(--ink);
+      text-align: left;
+      transition: background-color 0.12s ease;
+    }
+
+    .cal-day-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .cal-day-btn.outside {
+      background: rgba(243, 241, 236, 0.55);
+      color: var(--muted);
+    }
+
+    .cal-day-btn.today .cal-day-num {
+      background: var(--yellow);
+      color: #081221;
+      padding: 0.1rem 0.4rem;
+      font-weight: 700;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .cal-day-btn.selected {
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 2px var(--navy);
+    }
+
+    .cal-day-num {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .cal-event-dot {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--red);
+      background: rgba(200, 29, 37, 0.08);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--dbg-radius, 0px);
+    }
+
+    .cal-day-panel {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cal-day-panel-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .cal-empty-msg {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .cal-event-item {
+      padding: 0.75rem 0.95rem;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--red);
+      margin-bottom: 0.6rem;
+      font-size: 0.86rem;
     }
 
     /* Équipe de l'association */
@@ -1340,7 +1323,7 @@
     }
 
     @media (max-width: 680px) {
-      .event-row { grid-template-columns: 1fr; gap: 0.65rem; }
+      .cal-day-btn { min-height: 54px; padding: 0.35rem; }
       .culture-row { grid-template-columns: 1fr; gap: 0.4rem; }
       .dialogue-turn { grid-template-columns: 1fr; gap: 0.35rem; }
       .hero { padding: 3rem 0 2.5rem; }
@@ -1405,47 +1388,43 @@
       </div>
     </section>
 
-    <!-- 01 : Calendrier de l'association -->
+    <!-- 01 : Calendrier mensuel de l'association -->
     <section id="calendrier" class="editorial-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">01 &mdash; Programme &amp; agenda</span>
+            <span class="section-index">01 &mdash; Calendrier</span>
             <h2>Calendrier de l'association</h2>
           </div>
-          <p class="section-note">Retrouvez les prochains Cafés signes, ateliers d'initiation et rendez-vous prévus en Comminges. Vous pouvez aussi ajouter vos dates à venir.</p>
+          <p class="section-note">Faites défiler les mois pour consulter les dates prévues par l'association.</p>
         </div>
 
-        <div class="calendar-toolbar">
-          <div class="calendar-filters" role="tablist" aria-label="Filtrer les événements">
-            <button type="button" class="cal-filter-btn active" data-cal-filter="all">Tous</button>
-            <button type="button" class="cal-filter-btn" data-cal-filter="cafe">Cafés signes</button>
-            <button type="button" class="cal-filter-btn" data-cal-filter="atelier">Ateliers LSF</button>
-            <button type="button" class="cal-filter-btn" data-cal-filter="evenement">Événements</button>
+        <div class="cal-box">
+          <div class="cal-header">
+            <h3 id="cal-month-label" class="cal-month-label">Mois</h3>
+            <div class="cal-nav-group">
+              <button type="button" id="cal-prev-btn" class="cal-btn">&larr; Mois précédent</button>
+              <button type="button" id="cal-today-btn" class="cal-btn">Aujourd'hui</button>
+              <button type="button" id="cal-next-btn" class="cal-btn">Mois suivant &rarr;</button>
+            </div>
           </div>
-        </div>
 
-        <div class="calendar-list" id="calendar-list"></div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <div class="cal-weekday">Lun</div>
+            <div class="cal-weekday">Mar</div>
+            <div class="cal-weekday">Mer</div>
+            <div class="cal-weekday">Jeu</div>
+            <div class="cal-weekday">Ven</div>
+            <div class="cal-weekday">Sam</div>
+            <div class="cal-weekday">Dim</div>
+          </div>
 
-        <div class="add-event-box">
-          <h3>Ajouter un rendez-vous au calendrier</h3>
-          <form id="event-form">
-            <div class="event-form-grid">
-              <input type="date" id="ev-date" class="event-input" required aria-label="Date de l'événement" />
-              <input type="text" id="ev-time" class="event-input" placeholder="Horaire (ex. 14h00 - 16h00)" required aria-label="Horaire" />
-              <select id="ev-type" class="event-select" aria-label="Type d'événement">
-                <option value="cafe">Café signe</option>
-                <option value="atelier">Atelier LSF</option>
-                <option value="evenement">Événement</option>
-              </select>
-              <input type="text" id="ev-place" class="event-input" placeholder="Lieu (ex. Saint-Gaudens)" required aria-label="Lieu" />
-            </div>
-            <div class="event-form-grid">
-              <input type="text" id="ev-title" class="event-input" placeholder="Titre de l'activité" required aria-label="Titre" />
-              <input type="text" id="ev-desc" class="event-input" placeholder="Courte description" required aria-label="Description" />
-            </div>
-            <button type="submit" class="primary-btn">Ajouter au calendrier</button>
-          </form>
+          <div id="cal-grid" class="cal-grid" role="grid" aria-label="Calendrier mensuel"></div>
+
+          <div class="cal-day-panel">
+            <div id="cal-day-panel-title" class="cal-day-panel-title">Jour sélectionné</div>
+            <div id="cal-day-events"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1608,7 +1587,7 @@
       </div>
     </section>
 
-    <!-- 07 : Tips sur la Langue des Signes Française (déplacés vers la fin) -->
+    <!-- 07 : Tips sur la Langue des Signes Française -->
     <section id="tips" class="editorial-section">
       <div class="container">
         <div class="section-header">
@@ -2096,161 +2075,147 @@
       });
     })();
 
-    (function initAssociationCalendar() {
-      const STORAGE_KEY = 'esc_association_events_v1';
-      const defaultEvents = [
-        {
-          id: 'ev-1',
-          date: '2027-01-18',
-          time: '18h30 - 20h30',
-          type: 'cafe',
-          place: 'Saint-Gaudens',
-          title: 'Café signe de rentrée',
-          desc: 'Rencontre ouverte à tous pour pratiquer la LSF et discuter autour d’un verre.'
-        },
-        {
-          id: 'ev-2',
-          date: '2027-02-06',
-          time: '10h00 - 12h00',
-          type: 'atelier',
-          place: 'Comminges',
-          title: 'Atelier premiers signes & dactylologie',
-          desc: 'Initiation aux salutations, chiffres, épellation et repères visuels essentiels.'
-        },
-        {
-          id: 'ev-3',
-          date: '2027-03-15',
-          time: '14h00 - 17h00',
-          type: 'evenement',
-          place: 'Saint-Gaudens',
-          title: 'Temps d’échange & sensibilisation locale',
-          desc: 'Présentation des actions de l’association et échanges autour de la culture sourde.'
-        }
-      ];
+    (function initMonthlyCalendar() {
+      // Liste vide par défaut : ajoutez ici vos futurs événements si besoin, au format :
+      // { date: 'YYYY-MM-DD', title: '...', time: '...', place: '...' }
+      const associationEvents = [];
 
-      const typeLabels = {
-        cafe: 'Café signe',
-        atelier: 'Atelier LSF',
-        evenement: 'Événement'
-      };
+      const monthLabelEl = document.getElementById('cal-month-label');
+      const gridEl = document.getElementById('cal-grid');
+      const prevBtn = document.getElementById('cal-prev-btn');
+      const nextBtn = document.getElementById('cal-next-btn');
+      const todayBtn = document.getElementById('cal-today-btn');
+      const panelTitleEl = document.getElementById('cal-day-panel-title');
+      const panelEventsEl = document.getElementById('cal-day-events');
+      if (!monthLabelEl || !gridEl || !panelTitleEl || !panelEventsEl) return;
 
-      let events = [];
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        events = saved ? JSON.parse(saved) : defaultEvents.slice();
-      } catch (err) {
-        events = defaultEvents.slice();
+      const now = new Date();
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth();
+
+      function toIsoDate(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
       }
 
-      let currentFilter = 'all';
+      let selectedIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
 
-      const listEl = document.getElementById('calendar-list');
-      const filterBtns = document.querySelectorAll('[data-cal-filter]');
-      const formEl = document.getElementById('event-form');
-
-      function saveEvents() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
-        } catch (err) {
-          // Ignore storage quota errors
-        }
-      }
-
-      function formatFrDate(isoDate) {
-        const parts = isoDate.split('-');
-        if (parts.length !== 3) return isoDate;
+      function formatLongDate(iso) {
+        const parts = iso.split('-');
         const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        if (Number.isNaN(dt.getTime())) return isoDate;
         return dt.toLocaleDateString('fr-FR', {
-          weekday: 'short',
+          weekday: 'long',
           day: 'numeric',
           month: 'long',
           year: 'numeric'
         });
       }
 
-      function escapeText(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function renderCalendar() {
-        if (!listEl) return;
-        const sorted = events.slice().sort((a, b) => a.date.localeCompare(b.date));
-        const filtered = currentFilter === 'all'
-          ? sorted
-          : sorted.filter((ev) => ev.type === currentFilter);
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="event-row"><div class="event-desc" style="margin:0;">Aucun rendez-vous dans cette catégorie pour le moment.</div></div>';
+      function renderSelectedDayEvents() {
+        panelTitleEl.textContent = formatLongDate(selectedIso);
+        const dayEvents = associationEvents.filter((ev) => ev.date === selectedIso);
+        if (dayEvents.length === 0) {
+          panelEventsEl.innerHTML = '<p class="cal-empty-msg">Aucun événement prévu à cette date.</p>';
           return;
         }
-
-        listEl.innerHTML = filtered.map((ev) => `
-          <article class="event-row">
-            <div class="event-date-box type-${escapeText(ev.type)}">
-              <span class="event-date-main">${escapeText(formatFrDate(ev.date))}</span>
-              <span class="event-time">${escapeText(ev.time)}</span>
-            </div>
-            <div>
-              <span class="event-type-tag">${escapeText(typeLabels[ev.type] || 'Activité')}</span>
-              <h3 class="event-title">${escapeText(ev.title)}</h3>
-              <p class="event-desc">${escapeText(ev.desc)}</p>
-              <span class="event-place">Lieu : ${escapeText(ev.place)}</span>
-            </div>
-            <button type="button" class="event-del-btn" data-del-event="${escapeText(ev.id)}" aria-label="Supprimer l'événement">Retirer</button>
-          </article>
+        panelEventsEl.innerHTML = dayEvents.map((ev) => `
+          <div class="cal-event-item">
+            <strong>${ev.title || ''}</strong>
+            ${ev.time ? `<div>Horaire : ${ev.time}</div>` : ''}
+            ${ev.place ? `<div>Lieu : ${ev.place}</div>` : ''}
+          </div>
         `).join('');
       }
 
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentFilter = btn.dataset.calFilter;
-          renderCalendar();
-        });
-      });
-
-      listEl?.addEventListener('click', (e) => {
-        const delBtn = e.target.closest('[data-del-event]');
-        if (!delBtn) return;
-        const id = delBtn.dataset.delEvent;
-        events = events.filter((ev) => ev.id !== id);
-        saveEvents();
-        renderCalendar();
-      });
-
-      formEl?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const dateVal = document.getElementById('ev-date')?.value.trim() || '';
-        const timeVal = document.getElementById('ev-time')?.value.trim() || '';
-        const typeVal = document.getElementById('ev-type')?.value || 'cafe';
-        const placeVal = document.getElementById('ev-place')?.value.trim() || '';
-        const titleVal = document.getElementById('ev-title')?.value.trim() || '';
-        const descVal = document.getElementById('ev-desc')?.value.trim() || '';
-
-        if (!dateVal || !timeVal || !placeVal || !titleVal || !descVal) return;
-
-        events.push({
-          id: 'ev-' + Date.now(),
-          date: dateVal,
-          time: timeVal,
-          type: typeVal,
-          place: placeVal,
-          title: titleVal,
-          desc: descVal
+      function renderMonth() {
+        const monthDate = new Date(viewYear, viewMonth, 1);
+        monthLabelEl.textContent = monthDate.toLocaleDateString('fr-FR', {
+          month: 'long',
+          year: 'numeric'
         });
 
-        saveEvents();
-        renderCalendar();
-        formEl.reset();
+        const firstWeekdayMondayIdx = (monthDate.getDay() + 6) % 7;
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const daysInPrevMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+        const cells = [];
+
+        for (let i = firstWeekdayMondayIdx - 1; i >= 0; i--) {
+          const dayNum = daysInPrevMonth - i;
+          const prevM = viewMonth === 0 ? 11 : viewMonth - 1;
+          const prevY = viewMonth === 0 ? viewYear - 1 : viewYear;
+          cells.push({ year: prevY, month: prevM, day: dayNum, outside: true });
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          cells.push({ year: viewYear, month: viewMonth, day: d, outside: false });
+        }
+
+        const remainder = cells.length % 7;
+        if (remainder !== 0) {
+          const nextCount = 7 - remainder;
+          const nextM = viewMonth === 11 ? 0 : viewMonth + 1;
+          const nextY = viewMonth === 11 ? viewYear + 1 : viewYear;
+          for (let d = 1; d <= nextCount; d++) {
+            cells.push({ year: nextY, month: nextM, day: d, outside: true });
+          }
+        }
+
+        gridEl.innerHTML = cells.map((c) => {
+          const iso = toIsoDate(c.year, c.month, c.day);
+          const count = associationEvents.filter((ev) => ev.date === iso).length;
+          const classes = ['cal-day-btn'];
+          if (c.outside) classes.push('outside');
+          if (iso === todayIso) classes.push('today');
+          if (iso === selectedIso) classes.push('selected');
+
+          return `
+            <button type="button" class="${classes.join(' ')}" data-iso="${iso}" aria-label="${formatLongDate(iso)}">
+              <span class="cal-day-num">${c.day}</span>
+              ${count > 0 ? `<span class="cal-event-dot">${count} év.</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        renderSelectedDayEvents();
+      }
+
+      gridEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-iso]');
+        if (!btn) return;
+        selectedIso = btn.dataset.iso;
+        const parts = selectedIso.split('-');
+        viewYear = Number(parts[0]);
+        viewMonth = Number(parts[1]) - 1;
+        renderMonth();
       });
 
-      renderCalendar();
+      prevBtn?.addEventListener('click', () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderMonth();
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderMonth();
+      });
+
+      todayBtn?.addEventListener('click', () => {
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        selectedIso = todayIso;
+        renderMonth();
+      });
+
+      renderMonth();
     })();
 
     const conversationsData = {
